@@ -1,0 +1,12 @@
+[run]
+branch = True
+source = src
+# листы вариантов (история выбора Алексея) - не часть сборки
+omit =
+    src/a_variants.py
+    src/brand_sheet.py
+    src/brand_variants.py
+    src/edge_variants.py
+    src/final_sheet.py
+    src/ring_variants.py
+    src/transparent_variants.py

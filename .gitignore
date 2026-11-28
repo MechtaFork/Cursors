@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.coverage
+out/
+build.log
+# листы вариантов - история выбора, в репо только итоговые
+preview/*
+!preview/compare-all-mousex.png
+!preview/showcase-dark.png
+!preview/showcase-light.png
