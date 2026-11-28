@@ -6,7 +6,7 @@ import skia, numpy as np
 from scheme import ROLES, Style
 import mousex
 
-VERSION = '1.0.0'   # и в README (значок и раздел «Версия»)
+VERSION = '1.1.0'   # и в README (значок и раздел «Версия»)
 
 SIZES = [256, 128, 96, 64, 48, 32]
 PAD = 1.6            # запас под обводку слева/сверху (в единицах 32-px сетки)
@@ -197,6 +197,10 @@ SCHEMES = [  # (перелив, тёмная, прозрачность тела,
     (False, True, 1.0, 'MechtaFork Classic Dark'), (False, False, 1.0, 'MechtaFork Classic Light'),
     (True, True, 1.0, 'MechtaFork Gradient Dark'), (True, False, 1.0, 'MechtaFork Gradient Light'),
     (False, False, 0.75, 'MechtaFork Clear Light'), (True, True, 0.45, 'MechtaFork Gradient Clear Dark')]
+# Алексей 29.11 (1.1.0): три классические схемы ещё и без «A» в кольце «Занят» - пустое кольцо, остальное как у пары.
+# Отдельным списком: в медиану площади краски (ink_ref) не входят, размеры - как у пары с «A» (замер по st_m с «A»).
+PLAIN = [(False, True, 1.0, 'MechtaFork Classic Dark Plain'), (False, False, 1.0, 'MechtaFork Classic Light Plain'),
+         (False, False, 0.75, 'MechtaFork Clear Light Plain')]
 
 HOWTO = """{name} {ver} - MechtaFork Cursors (CC BY 4.0, https://github.com/MechtaFork/Cursors)
 
@@ -210,12 +214,13 @@ Uninstall: pick another scheme and press Delete; the folder C:/Windows/Cursors/{
 """
 
 def build_scheme(out, brand, dark, alpha, name, sizes=None, roles=None, pixel=False, brand_family=False, ink_ref=None,
-                 kmap=None):
+                 kmap=None, ring_a=True):
     """kmap - готовые {роль: (масштаб, площадь)}: брендовые стили берут масштаб «Сплошного» (см. main)."""
     sizes = sizes or SIZES
     roles = roles or ROLES
-    st = Style(dark, brand, alpha)
-    st_m = Style(dark, brand, 1.0) if alpha < 1.0 else st
+    st = Style(dark, brand, alpha); st.ring_A = ring_a
+    # замер - непрозрачным двойником с «A» в кольце: прозрачные и Plain одного размера со своей парой
+    st_m = Style(dark, brand, 1.0) if alpha < 1.0 or not ring_a else st
     d = os.path.join(out, name); os.makedirs(d, exist_ok=True)
     mx = []
     k_arrow, sizes_k = 1.0, {}
@@ -283,10 +288,10 @@ def main(out, only=None):
         ks.append(scheme_k(True, True, 1.0, BR.ROLES, style == 'Pixel', True))
     ink_ref = {k: statistics.median(i[k][1] for i in ks if k in i) for k in TARGET}
     if only in (None, 'base'):
-        for brand, dark, alpha, name in SCHEMES:
-            d = build_scheme(out, brand, dark, alpha, name, ink_ref=ink_ref)
+        for (brand, dark, alpha, name), ring_a in [(s, True) for s in SCHEMES] + [(s, False) for s in PLAIN]:
+            d = build_scheme(out, brand, dark, alpha, name, ink_ref=ink_ref, ring_a=ring_a)
             print(name, len(os.listdir(d)), 'files')
-        print(pack(out, [n for *_, n in SCHEMES]))
+        print(pack(out, [n for *_, n in SCHEMES + PLAIN]))
     if only in (None, 'brand'):
         for name, style, pal in BR.SCHEMES:
             BR.apply(style, pal)

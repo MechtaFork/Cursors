@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2026-11-29
+
+- 3 new base schemes: Classic Dark Plain, Classic Light Plain, Clear Light Plain - the same as their pairs, but the
+  busy ring is empty (no «A»). Same sizes as the pair.
+- Mouse X skins open in the Mouse X skin editor (the read-only flag of 1.0.0 is gone).
+
 ## 1.0.0 - 2026-11-28
 
 First release.

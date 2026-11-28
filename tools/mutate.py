@@ -14,6 +14,8 @@ MUTANTS = [
     ('BMP не перевёрнут', 'src/build.py', "xor = a[::-1].tobytes()", "xor = a.tobytes()"),
     ('видимость без фона', 'src/build.py', "> VISIBLE_DL", "> -1000"),
     ('размер без цели', 'src/build.py', "nk = k * target / m", "nk = k"),
+    ('Plain с «A»', 'src/build.py', "st = Style(dark, brand, alpha); st.ring_A = ring_a", "st = Style(dark, brand, alpha)"),
+    ('Plain меряется без «A»', 'src/build.py', "if alpha < 1.0 or not ring_a else st", "if alpha < 1.0 else st"),
 ]
 killed = 0
 for title, rel, old, new in MUTANTS:

@@ -1,6 +1,6 @@
 # Texts for the cursor sites
 
-Files to upload: `MechtaFork-Cursors-1.0.0.zip` (6 base schemes) and `MechtaFork-Cursors-Brand-1.0.0.zip`
+Files to upload: `MechtaFork-Cursors-1.1.0.zip` (9 base schemes) and `MechtaFork-Cursors-Brand-1.1.0.zip`
 (15 brand schemes) from the GitHub release, preview `preview/compare-all-mousex.png`.
 
 ## DeviantArt
@@ -8,11 +8,12 @@ Files to upload: `MechtaFork-Cursors-1.0.0.zip` (6 base schemes) and `MechtaFork
 **Title:** MechtaFork Cursors - Windows 11 cursor schemes
 
 **Description:**
-Six cursor schemes in the style of the Windows 11 concept, plus fifteen brand `</>` schemes.
+Nine cursor schemes in the style of the Windows 11 concept, plus fifteen brand `</>` schemes.
 Every scheme has all 17 Windows roles in six sizes up to 256 px (sharp on 4K), animated busy and working cursors and a
 one-click `install.inf`. Mouse X skins are included.
 
-Base: Classic Dark, Classic Light, Clear Light, Gradient Dark, Gradient Light, Gradient Clear Dark.
+Base: Classic Dark, Classic Light, Clear Light, Gradient Dark, Gradient Light, Gradient Clear Dark; Classic Dark,
+Classic Light and Clear Light also come as Plain - with an empty busy ring.
 Brand: Solid, Neon, Glass, Flat, Chevron, Volume, Sticker, Thin, Double, Pixel; palettes Turquoise, Pink Mint, Sunset,
 Ice, Acid.
 
@@ -38,7 +39,7 @@ Full pack and source: https://github.com/MechtaFork/Cursors
 
 **Kind:** Assets -> Cursors / UI; pricing «No payments» off, «Pay what you want», minimum $0.
 
-**Short text:** Windows 11 cursor schemes - 6 base and 15 brand, 17 roles, up to 256 px, animated, one-click install.
+**Short text:** Windows 11 cursor schemes - 9 base and 15 brand, 17 roles, up to 256 px, animated, one-click install.
 
 **Long text:** same as DeviantArt, plus «Pay what you want - zero is fine.»
 

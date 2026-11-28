@@ -2,13 +2,13 @@
 
 # MechtaFork Cursors
 
-**Windows 11 cursor schemes drawn in code: 6 base schemes in the style of the Windows 11 concept and 15 brand
+**Windows 11 cursor schemes drawn in code: 9 base schemes in the style of the Windows 11 concept and 15 brand
 `</>` schemes. Every cursor comes in six sizes up to 256 px, with animated busy cursors, a one-click
 `install.inf` and skins for Mouse X.**
 
 [Русский](README.ru.md)
 
-[![Status](https://img.shields.io/badge/status-1.0.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Status](https://img.shields.io/badge/status-1.1.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 
 </div>
 
@@ -18,17 +18,18 @@ Code, tests and docs were written by Claude (Anthropic) in Claude Code; ideas, r
 
 ## Schemes
 
-**Base (release 1.0.0)** - the shapes follow the Windows 11 cursor concept: a kite arrow with a notch, resize arrows
+**Base (release 1.1.0)** - the shapes follow the Windows 11 cursor concept: a kite arrow with a notch, resize arrows
 as triangles on a thin shaft. The crossbar on the arrow turns it into an «A», and the busy ring carries the same «A».
 
 | Scheme | Look |
 | --- | --- |
 | Classic Dark | dark body, light grey outline, Windows 11 blue and red |
 | Classic Light | white body, dark outline |
-| Clear Light | Classic Light with a 75 % see-through body |
+| Clear Light | Classic Light with a 25 % see-through body |
 | Gradient Dark | dark body with the pink-violet-cyan gradient on the details |
 | Gradient Light | light body with the gradient |
-| Gradient Clear Dark | Gradient Dark with a 45 % see-through body |
+| Gradient Clear Dark | Gradient Dark with a 55 % see-through body |
+| Classic Dark Plain, Classic Light Plain, Clear Light Plain | the same three schemes with an empty busy ring (no «A»), since 1.1.0 |
 
 **Brand `</>`** - a separate download: 10 styles in the logo palette (Solid, Neon, Glass, Flat, Chevron, Volume,
 Sticker, Thin, Double, Pixel) and 5 palettes in the Solid style (Turquoise, Pink Mint, Sunset, Ice, Acid).
@@ -53,7 +54,7 @@ To remove it, pick another scheme and press **Delete**; the folder `C:\Windows\C
 uv run --no-project --with skia-python --with numpy --with "pillow>=11.3" python -I src/build.py out
 ```
 
-All 21 schemes go to `out/` (about 3 minutes), with two zips and the Mouse X skins in `out/MouseX`.
+All 24 schemes go to `out/` (about 3 minutes), with two zips and the Mouse X skins in `out/MouseX`.
 
 - `src/scheme.py` - the base shapes and the 17 roles;
 - `src/brand.py`, `src/brand_styles*.py`, `src/brand_scheme.py` - the brand glyphs, styles and palettes;

@@ -9,6 +9,7 @@ def rgb(t, a=255): return skia.ColorSetARGB(a, *t)
 class Style:
     def __init__(self, dark, brand=True, alpha=1.0):
         self.dark, self.brand, self.alpha = dark, brand, alpha
+        self.ring_A = True   # «A» в кольце «Занят»; Алексей 29.11: схемы Plain - пустое кольцо (build.PLAIN)
         # цвета Windows 11 (акцент по умолчанию): синий загрузки и красный «нельзя»
         self.blue = rgb((0x4c, 0xc2, 0xff)) if dark else rgb((0x00, 0x67, 0xc0))
         self.red = rgb((0xe8, 0x3a, 0x3a)) if dark else rgb((0xc4, 0x2b, 0x1c))
@@ -231,7 +232,7 @@ def r_working(c, st, s, ox, oy, phase=0):
     arrow(c, st, s, ox, oy); ring(c, st, s, ox, oy, 19.6, 21.0, 4.3, 2.0, phase, 250)
 def r_busy(c, st, s, ox, oy, phase=0):
     ring(c, st, s, ox, oy, 12, 12, 9.0, 3.0, phase, 250)
-    if not st.brand:
+    if not st.brand and st.ring_A:
         # «A» как все значки: тело + обводка (белая «A» без обводки терялась на белом окне - 28.11)
         solid(c, st, glyph_A(s, ox, oy), s, body(st, ox, oy, s, 7, 17), corner=0, shadow=False)
 def r_cross(c, st, s, ox, oy):

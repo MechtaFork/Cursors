@@ -28,6 +28,9 @@ def built(tmp_path_factory):
     BR.apply(style, pal)
     Bd.build_scheme(out, True, True, 1.0, name, roles=BR.ROLES, brand_family=True)
     names.append(name)
+    brand, dark, alpha, name = Bd.PLAIN[0]                             # Classic Dark Plain - без «A» в кольце
+    Bd.build_scheme(out, brand, dark, alpha, name, ring_a=False)
+    names.append(name)
     return out, names
 
 
@@ -182,6 +185,45 @@ def test_mousex_skin_roundtrip(built):
             assert 0 <= hx <= 1 and 0 <= hy <= 1
             im = Image.open(io.BytesIO(data))
             assert im.size == (mousex.SIZE, mousex.SIZE)
+
+
+# ---- закон: Plain - кольцо «Занят» пустое (нет «A»), размер и точка клика как у пары с «A» (Алексей 29.11) ----
+def test_plain_busy_ring_empty_same_size_as_twin(built):
+    out, names = built
+    assert Bd.PLAIN[0][:3] == Bd.SCHEMES[0][:3] and Bd.PLAIN[0][3] == names[0] + ' Plain'
+    def frames(name):
+        fr = ani_frames(open(os.path.join(out, name, 'Busy.ani'), 'rb').read())
+        return [{n: (hx, hy, entry_rgba(n, b)) for n, hx, hy, b in cur_entries(f)} for f in fr]
+    twin, plain = frames(names[0]), frames(names[3])
+    assert set(twin[0]) == set(plain[0])
+    for i in (0, len(twin) // 2):
+        for n in twin[i]:
+            hx, hy, a = twin[i][n]; px, py, b = plain[i][n]
+            assert (hx, hy) == (px, py), (n, 'точка клика')
+            r = max(2, n // 8)
+            assert a[hy - r:hy + r + 1, hx - r:hx + r + 1, 3].max() > 100, (n, 'у пары нет «A»')
+            assert b[py - r:py + r + 1, px - r:px + r + 1, 3].max() < 20, (n, 'в кольце Plain что-то нарисовано')
+            ya, xa = np.where(a[:, :, 3] > 128); yb, xb = np.where(b[:, :, 3] > 128)
+            assert max(abs(xa.min() - xb.min()), abs(xa.max() - xb.max()), abs(ya.min() - yb.min()),
+                       abs(ya.max() - yb.max())) <= 1, (n, 'кольцо Plain другого размера')
+    # остальные роли - побайтно как у пары
+    for f in ('Pointer.cur', 'Help.cur', 'Working.ani', 'Text.cur'):
+        assert open(os.path.join(out, names[0], f), 'rb').read() == open(os.path.join(out, names[3], f), 'rb').read(), f
+
+
+def test_plain_ring_measured_with_A(tmp_path):
+    # с поправкой на краску (как в main): пустое кольцо краски меньше - мерь его без «A», и оно раздулось бы
+    busy = [r for r in scheme.ROLES if r[1] == 'busy']
+    _, _, fn, hs = busy[0]
+    _, ink = Bd.norm_k(fn, scheme.Style(True, False), 'busy', hs, Bd.TARGET['busy'])
+    boxes = []
+    for ring_a in (True, False):
+        Bd.build_scheme(str(tmp_path), False, True, 1.0, f'S{ring_a}', sizes=[128], roles=busy, ink_ref={'busy': ink},
+                        ring_a=ring_a)
+        n, _, _, blob = cur_entries(ani_frames(open(tmp_path / f'S{ring_a}' / 'Busy.ani', 'rb').read())[0])[0]
+        ys, xs = np.where(entry_rgba(n, blob)[:, :, 3] > 128)
+        boxes.append((xs.min(), xs.max(), ys.min(), ys.max()))
+    assert max(abs(int(a) - int(b)) for a, b in zip(*boxes)) <= 1, boxes
 
 
 def test_varint_and_parse_reject_unknown_wire():

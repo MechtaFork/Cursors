@@ -2,13 +2,13 @@
 
 # MechtaFork Cursors
 
-**Схемы курсоров Windows 11, нарисованные кодом: 6 базовых в стиле концепта Windows 11 и 15 брендовых `</>`. У каждого
+**Схемы курсоров Windows 11, нарисованные кодом: 9 базовых в стиле концепта Windows 11 и 15 брендовых `</>`. У каждого
 курсора шесть размеров до 256 px, анимированные «Занят» и «Фоновый режим», установка одним `install.inf` и скины для
 Mouse X.**
 
 [English](README.md)
 
-[![Status](https://img.shields.io/badge/status-1.0.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Status](https://img.shields.io/badge/status-1.1.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 
 </div>
 
@@ -18,7 +18,7 @@ Mouse X.**
 
 ## Схемы
 
-**Базовые (выпуск 1.0.0)** - формы как в концепте курсоров Windows 11: стрелка-наконечник с вырезом, стрелки размера
+**Базовые (выпуск 1.1.0)** - формы как в концепте курсоров Windows 11: стрелка-наконечник с вырезом, стрелки размера
 треугольниками на тонкой ножке. Перекладина на стрелке делает её буквой «A», та же «A» - в кольце «Занят».
 
 | Схема | Вид |
@@ -29,6 +29,7 @@ Mouse X.**
 | Gradient Dark | тёмное тело, детали переливом розовый - фиолетовый - голубой |
 | Gradient Light | светлое тело с переливом |
 | Gradient Clear Dark | Gradient Dark с телом, прозрачным на 55 % |
+| Classic Dark Plain, Classic Light Plain, Clear Light Plain | те же три схемы с пустым кольцом «Занят» (без «A»), с 1.1.0 |
 
 **Брендовые `</>`** - отдельным архивом: 10 стилей в цветах логотипа (Solid, Neon, Glass, Flat, Chevron, Volume, Sticker,
 Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint, Sunset, Ice, Acid).
@@ -53,7 +54,7 @@ Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint
 uv run --no-project --with skia-python --with numpy --with "pillow>=11.3" python -I src/build.py out
 ```
 
-Все 21 схема собираются в `out/` (около 3 минут), там же два архива и скины Mouse X в `out/MouseX`.
+Все 24 схемы собираются в `out/` (около 3 минут), там же два архива и скины Mouse X в `out/MouseX`.
 
 - `src/scheme.py` - базовые формы и 17 ролей;
 - `src/brand.py`, `src/brand_styles*.py`, `src/brand_scheme.py` - брендовые знаки, стили и палитры;
