@@ -171,7 +171,10 @@ def test_clear_scheme_body_is_see_through(built):
 def test_mousex_skin_roundtrip(built):
     out, names = built
     for name in names:
-        nm, roles = mousex.parse(open(os.path.join(out, 'MouseX', name, 'skin.curskin'), 'rb').read())
+        data = open(os.path.join(out, 'MouseX', name, 'skin.curskin'), 'rb').read()
+        nm, roles = mousex.parse(data)
+        assert data.endswith(bytes([0x30, 0x01])), 'сглаживание 6: 1'
+        assert bytes([0x20, 0x01]) not in data[-4:], 'поле 4: 1 - редактор Mouse X не откроет скин'
         assert nm == name
         assert sorted(r[0] for r in roles) == sorted(set(mousex.ROLE.values()))
         for role, kind, hx, hy, data in roles:
