@@ -195,6 +195,13 @@ CUR_DIR     = "Cursors\{name}"
 SCHEME_NAME = "{name}"
 '''
 
+def inf_text(name, order):
+    """Текст install.inf схемы (CRLF): файлы и строка реестра - в порядке ролей order (= строка схемы Windows)."""
+    BS, NL, CRLF = chr(92), chr(10), chr(13) + chr(10)
+    paths = ','.join('%10%' + BS + '%CUR_DIR%' + BS + FILES[k] for k in order)
+    files = NL.join(FILES[k] for k in order)
+    return INF.format(name=name, paths=paths, files=files).replace(NL, CRLF)
+
 SCHEMES = [  # (перелив, тёмная, прозрачность тела, имя) - итог Алексея 28.11
     (False, True, 1.0, 'MechtaFork Classic Dark'), (False, False, 1.0, 'MechtaFork Classic Light'),
     (True, True, 1.0, 'MechtaFork Gradient Dark'), (True, False, 1.0, 'MechtaFork Gradient Light'),
@@ -256,11 +263,9 @@ def build_scheme(out, brand, dark, alpha, name, sizes=None, roles=None, pixel=Fa
         if key in mousex.ROLE:
             mx.append((mousex.ROLE[key], mxdata, kind, hot[0] / 32.0, hot[1] / 32.0))
     order = [k for _, k, _, _ in roles]   # порядок ролей = порядок строки схемы Windows
-    BS, NL, CRLF = chr(92), chr(10), chr(13) + chr(10)
-    paths = ','.join('%10%' + BS + '%CUR_DIR%' + BS + FILES[k] for k in order)
-    files = NL.join(FILES[k] for k in order)
+    NL, CRLF = chr(10), chr(13) + chr(10)
     with open(os.path.join(d, 'install.inf'), 'w', encoding='utf-16', newline='') as f:
-        f.write(INF.format(name=name, paths=paths, files=files).replace(NL, CRLF))
+        f.write(inf_text(name, order))
     with open(os.path.join(d, 'README.txt'), 'w', encoding='utf-8-sig', newline='') as f:
         f.write(HOWTO.format(name=name, ver=VERSION).replace(NL, CRLF))
     mxd = os.path.join(out, 'MouseX', name); os.makedirs(mxd, exist_ok=True)

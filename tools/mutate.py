@@ -23,19 +23,29 @@ MUTANTS = [
     ('кадры .cape не столбиком', 'src/ports.py', "reps.append(tiff(np.vstack([i[3] for i in imgs])))", "reps.append(tiff(imgs[0][3]))"),
     ('CSS точка клика 2x', 'src/ports.py', "lines.append(f'  --alx-{key}: {u1} {hx} {hy}, {CSS[key]};')", "lines.append(f'  --alx-{key}: {u1} {hx * 2} {hy * 2}, {CSS[key]};')"),
     ('установщик: порядок значений', 'src/ports.py', "for k, r in enumerate(REG))", "for k, r in enumerate(REG[::-1]))"),
+    # 30.11: README и install.inf (tests/test_docs.py); пятое поле - закон, который должен упасть
+    ('RU README без площадки', 'README.ru.md', "| [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS для сайтов |", "", 'test_readme_same_sites_in_both'),
+    ('ссылка itch.io по http', 'README.md', "[itch.io](https://mechtafork", "[itch.io](http://mechtafork", 'test_readme_same_sites_in_both'),
+    ('битая разметка ссылки', 'README.md', "[set](https://www.rw-designer.com/cursor-set/mechtafork-brand-acid)", "[set]((https://www.rw-designer.com/cursor-set/mechtafork-brand-acid)", 'test_readme_'),
+    ('версия README отстала', 'README.md', "badge/status-1.2.1-", "badge/status-1.2.0-", 'test_readme_version_matches_code'),
+    ('значки в две строки', 'README.ru.md', " [![Built with Claude Code]", chr(10) + "[![Built with Claude Code]", 'test_readme_header_rules'),
+    ('INF: папка не Cursors', 'src/build.py', 'CUR_DIR     = "Cursors' + chr(92) + '{name}"', 'CUR_DIR     = "Cursor' + chr(92) + '{name}"', 'test_inf_'),
+    ('INF: не в папку Windows', 'src/build.py', 'Scheme.Cur = 10,"%CUR_DIR%"', 'Scheme.Cur = 11,"%CUR_DIR%"', 'test_inf_'),
+    ('INF: файл не копируется', 'src/build.py', "files = NL.join(FILES[k] for k in order)", "files = NL.join(FILES[k] for k in order[1:])", 'test_inf_'),
+    ('INF: имя схемы в реестре другое', 'src/build.py', 'Schemes","%SCHEME_NAME%"', 'Schemes","%CUR_DIR%"', 'test_inf_'),
 ]
 killed = 0
-for title, rel, old, new in MUTANTS:
+for title, rel, old, new, *expect in MUTANTS:
     p = os.path.join(ROOT, rel)
     src = open(p, encoding='utf-8', newline='').read()
     assert src.count(old) == 1, (title, old)
     try:
         open(p, 'w', encoding='utf-8', newline='').write(src.replace(old, new))
-        r = subprocess.run([sys.executable, '-I', '-m', 'pytest', '-x', '-q', '-p', 'no:cacheprovider', 'tests'],
+        r = subprocess.run([sys.executable, '-I', '-m', 'pytest', '-x', '-q', '-p', 'no:cacheprovider', '-rf', 'tests'],
                            cwd=ROOT, capture_output=True, text=True)
     finally:
         open(p, 'w', encoding='utf-8', newline='').write(src)
-    dead = r.returncode != 0
+    dead = r.returncode != 0 and all(f'::{e}' in r.stdout for e in expect)   # упал ровно нужный закон
     killed += dead
     print(('убит   ' if dead else 'ЖИВ    ') + title, flush=True)
 print(f'{killed}/{len(MUTANTS)} убито')

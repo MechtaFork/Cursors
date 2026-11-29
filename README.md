@@ -37,13 +37,59 @@ Sticker, Thin, Double, Pixel) and 5 palettes in the Solid style (Turquoise, Pink
 Each scheme has all 17 Windows roles: normal, help, working in background, busy, precision, text, handwriting,
 unavailable, four resize directions, move, alternate, link, location and person.
 
+## Where to get it
+
+The same cursors are on every site; the GitHub release is the main one, the rest are for people who look for
+cursors there.
+
+| Site | What is there |
+| --- | --- |
+| [GitHub Releases](https://github.com/MechtaFork/Cursors/releases/tag/v1.2.1) | 1.2.1: the base and brand zips; the installer, Linux and macOS packages stay 1.2.0 (nothing changed in them) |
+| [itch.io](https://mechtafork.itch.io/mechtafork-cursors) | the same five files, free |
+| [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 24 cursor sets of 17 cursors, links in the table below |
+| [DeviantArt](https://www.deviantart.com/mechtafork/art/1415462068) | the preview sheet and a link to the release |
+| [ArtStation](https://www.artstation.com/artwork/vzEbaa) | the preview sheet |
+| [KDE Store / Pling](https://www.pling.com/p/2383084) | Linux cursor themes; gnome-look shows the same page |
+| [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS for websites |
+| [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | a live demo of the CSS |
+| [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, then `scoop install mechtafork/mechtafork-cursors` |
+| [winget](https://github.com/microsoft/winget-pkgs/pull/492422) | soon: the manifest waits for a moderator |
+| [GitLab](https://gitlab.com/MechtaFork/Cursors) | a mirror of the source |
+
+| Scheme | RW-Designer |
+| --- | --- |
+| Classic Dark | [set](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) |
+| Classic Light | [set](https://www.rw-designer.com/cursor-set/mechtafork-classic-light) |
+| Clear Light | [set](https://www.rw-designer.com/cursor-set/mechtafork-clear-light) |
+| Gradient Dark | [set](https://www.rw-designer.com/cursor-set/mechtafork-gradient-dark) |
+| Gradient Light | [set](https://www.rw-designer.com/cursor-set/mechtafork-gradient-light) |
+| Gradient Clear Dark | [set](https://www.rw-designer.com/cursor-set/mechtafork-gradient-clear-dark) |
+| Classic Dark Plain | [set](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark-plain) |
+| Classic Light Plain | [set](https://www.rw-designer.com/cursor-set/mechtafork-classic-light-plain) |
+| Clear Light Plain | [set](https://www.rw-designer.com/cursor-set/mechtafork-clear-light-plain) |
+| Brand Solid | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-solid) |
+| Brand Neon | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-neon) |
+| Brand Glass | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-glass) |
+| Brand Flat | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-flat) |
+| Brand Chevron | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-chevron) |
+| Brand Volume | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-volume) |
+| Brand Sticker | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-sticker) |
+| Brand Thin | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-thin) |
+| Brand Double | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-double) |
+| Brand Pixel | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-pixel) |
+| Brand Turquoise | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-turquoise) |
+| Brand Pink Mint | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-pink-mint) |
+| Brand Sunset | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-sunset) |
+| Brand Ice | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-ice) |
+| Brand Acid | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-acid) |
+
 ## Install
 
 **Windows, the easy way** (since 1.2.0): run `MechtaFork-Cursors-Setup-1.2.0.exe` from
 [Releases](https://github.com/MechtaFork/Cursors/releases/latest). It installs all 24 schemes for your user (no admin
 rights), shows a preview and turns on the scheme you pick. Uninstall from Settings -> Apps; Windows cursors come back.
-Silent: `MechtaFork-Cursors-Setup-1.2.0.exe /VERYSILENT /SCHEME="Classic Dark"`. Also `winget install MechtaFork.Cursors`
-and Scoop, once the manifests are accepted.
+Silent: `MechtaFork-Cursors-Setup-1.2.0.exe /VERYSILENT /SCHEME="Classic Dark"`. Scoop works now (see the table above);
+`winget install MechtaFork.Cursors` will work once the manifest is accepted.
 
 **Windows, by hand:** download a zip from [Releases](https://github.com/MechtaFork/Cursors/releases/latest) and unpack it.
 
@@ -92,7 +138,9 @@ uv run --no-project --with skia-python --with numpy --with "pillow>=11.3" --with
 Laws: Windows loads every file at 32-256 px; 17 roles in the order of the Windows scheme string; every `.ani` frame
 fits the limit; nothing is cut by the canvas edge and the click point lies on the drawing; the arrow tip is the click
 point; every role hits its target size; see-through schemes really show through; the Mouse X skin reads back with all
-13 roles; the build gives the same bytes twice.
+13 roles; the build gives the same bytes twice; every `install.inf` (all 24, and the ones in the release zip) parses
+right and Windows SetupAPI reads the same sections, folder and scheme name from it (read only, nothing is installed);
+both READMEs list the same sites, every link has the right form and matches `docs/`, the version matches the code.
 
 ## License
 
