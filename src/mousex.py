@@ -11,7 +11,9 @@ SIZE = 128
 # роль Windows -> роль Mouse X (в Qt нет пера, места и человека - они не переносятся)
 ROLE = {'arrow': 'ARROW', 'help': 'WHATSTHIS', 'working': 'BUSY', 'busy': 'WAIT', 'precision': 'CROSS',
         'text': 'IBEAM', 'unavailable': 'FORBIDDEN', 'ns': 'SIZE_VERTICAL', 'we': 'SIZE_HORIZONTAL',
-        'nwse': 'SIZE_FDIAGONAL', 'nesw': 'SIZE_BDIAGONAL', 'move': 'SIZE_ALL', 'link': 'POINTING_HAND'}
+        'nwse': 'SIZE_BDIAGONAL', 'nesw': 'SIZE_FDIAGONAL', 'move': 'SIZE_ALL', 'link': 'POINTING_HAND'}
+# Диагонали в Mouse X наоборот, чем в Qt: SIZE_FDIAGONAL - «/» (↗↙), SIZE_BDIAGONAL - «\» (↖↘). Проверено по скину
+# Мастерской 3742890741 (29.11, Алексей: «наискосок перепутаны»); до 1.2.0 включительно было по Qt - перепутано.
 
 def _varint(n):
     out = b''

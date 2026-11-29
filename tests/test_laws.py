@@ -187,6 +187,26 @@ def test_mousex_skin_roundtrip(built):
             assert im.size == (mousex.SIZE, mousex.SIZE)
 
 
+# ---- закон: диагонали Mouse X по рисунку (Алексей 29.11: «наискосок перепутаны»). В Mouse X SIZE_FDIAGONAL - «/»
+# (↗↙), SIZE_BDIAGONAL - «\» (↖↘): так в скине Мастерской 3742890741 - наоборот, чем Qt::SizeFDiagCursor ----
+def _slash_share(png):
+    """Доля непрозрачного в четвертях «/» (верх-право + низ-лево) от всех четвертей."""
+    a = np.asarray(Image.open(io.BytesIO(png)).convert('RGBA'))[:, :, 3] > 40
+    h, w = a.shape; tl, tr = a[:h // 2, :w // 2].sum(), a[:h // 2, w // 2:].sum()
+    bl, br = a[h // 2:, :w // 2].sum(), a[h // 2:, w // 2:].sum()
+    return (tr + bl) / max(1, tl + tr + bl + br)
+
+
+def test_mousex_diagonals_match_mousex_convention(built):
+    out, names = built
+    assert mousex.ROLE['nesw'] == 'SIZE_FDIAGONAL' and mousex.ROLE['nwse'] == 'SIZE_BDIAGONAL'
+    for name in names:
+        _, roles = mousex.parse(open(os.path.join(out, 'MouseX', name, 'skin.curskin'), 'rb').read())
+        img = {r[0]: r[4] for r in roles}
+        assert _slash_share(img['SIZE_FDIAGONAL']) > 0.65, f'{name}: SIZE_FDIAGONAL не «/»'
+        assert _slash_share(img['SIZE_BDIAGONAL']) < 0.35, f'{name}: SIZE_BDIAGONAL не «\\»'
+
+
 # ---- закон: Plain - кольцо «Занят» пустое (нет «A»), размер и точка клика как у пары с «A» (Алексей 29.11) ----
 def test_plain_busy_ring_empty_same_size_as_twin(built):
     out, names = built
