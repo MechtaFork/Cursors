@@ -6,7 +6,7 @@ import skia, numpy as np
 from scheme import ROLES, Style
 import mousex
 
-VERSION = '1.2.0'   # и в README (значок и раздел «Версия»)
+VERSION = '1.2.1'   # и в README (значок и раздел «Версия»)
 
 SIZES = [256, 128, 96, 64, 48, 32]
 PAD = 1.6            # запас под обводку слева/сверху (в единицах 32-px сетки)

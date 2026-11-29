@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 - 2026-11-29
+
+- Fix: in the Mouse X skins the two diagonal resize cursors were swapped (since 1.0.0). Mouse X calls «/»
+  SIZE_FDIAGONAL, the other way round from Qt. Now ↗↙ and ↖↘ are where Windows puts them. Windows `.cur`, Linux,
+  macOS and web files were right and did not change; the installer, Linux and macOS packages stay 1.2.0.
+
 ## 1.2.0 - 2026-11-29
 
 - Windows installer `MechtaFork-Cursors-Setup-1.2.0.exe`: all 24 schemes for the current user, a page to pick the
