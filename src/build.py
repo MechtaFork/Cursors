@@ -6,7 +6,7 @@ import skia, numpy as np
 from scheme import ROLES, Style
 import mousex
 
-VERSION = '1.1.0'   # и в README (значок и раздел «Версия»)
+VERSION = '1.2.0'   # и в README (значок и раздел «Версия»)
 
 SIZES = [256, 128, 96, 64, 48, 32]
 PAD = 1.6            # запас под обводку слева/сверху (в единицах 32-px сетки)
@@ -121,9 +121,11 @@ def place(key, hs, k, pad=PAD):
 
 def render(fn, st, n, pixel=False, k=1.0, origin=(PAD, PAD), **kw):
     if pixel and n > 32:  # стиль «Пиксели»: рисуем 32x32 без сглаживания и увеличиваем ступеньками
-        small = render(fn, st, 32, k=k, origin=origin, **kw)
-        k = n // 32
-        return np.ascontiguousarray(small.repeat(k, axis=0).repeat(k, axis=1)[:n, :n])
+        # шаг ступеньки целый: от 32, а 48 (на 32 нацело не делится) - от 24 с шагом 2. Было 48 // 32 = 1 и срез [:48] -
+        # в 1.1.0 размер 48 у Brand Pixel лежал картинкой 32x32 (Windows открывала, законы не видели; найдено 29.11)
+        step = n // 32 if n % 32 == 0 else max(d for d in range(1, n // 24 + 1) if n % d == 0)
+        small = render(fn, st, n // step, k=k, origin=origin, **kw)
+        return np.ascontiguousarray(small.repeat(step, axis=0).repeat(step, axis=1))
     s = n / 32.0
     surf = skia.Surface(skia.ImageInfo.Make(n, n, skia.kBGRA_8888_ColorType, skia.kPremul_AlphaType))
     c = surf.getCanvas(); c.clear(skia.ColorTRANSPARENT)

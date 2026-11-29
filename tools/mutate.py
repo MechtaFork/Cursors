@@ -16,6 +16,13 @@ MUTANTS = [
     ('размер без цели', 'src/build.py', "nk = k * target / m", "nk = k"),
     ('Plain с «A»', 'src/build.py', "st = Style(dark, brand, alpha); st.ring_A = ring_a", "st = Style(dark, brand, alpha)"),
     ('Plain меряется без «A»', 'src/build.py', "if alpha < 1.0 or not ring_a else st", "if alpha < 1.0 else st"),
+    ('пиксели 48 от 32', 'src/build.py', "step = n // 32 if n % 32 == 0 else", "step = n // 32 if True else"),
+    ('xcursor без премножения', 'src/ports.py', "rgb = (f[:, :, :3] * al + 127) // 255", "rgb = f[:, :, :3]"),
+    ('xcursor без 24', 'src/ports.py', "XC_SIZES = [24, 32, 48, 64, 96, 128]", "XC_SIZES = [32, 48, 64, 96, 128]"),
+    ('ссылка X11 в пустоту', 'src/ports.py', "add(f'{tid}/cursors/{alias}', link=main)", "add(f'{tid}/cursors/{alias}', link=alias)"),
+    ('кадры .cape не столбиком', 'src/ports.py', "reps.append(tiff(np.vstack([i[3] for i in imgs])))", "reps.append(tiff(imgs[0][3]))"),
+    ('CSS точка клика 2x', 'src/ports.py', "lines.append(f'  --alx-{key}: {u1} {hx} {hy}, {CSS[key]};')", "lines.append(f'  --alx-{key}: {u1} {hx * 2} {hy * 2}, {CSS[key]};')"),
+    ('установщик: порядок значений', 'src/ports.py', "for k, r in enumerate(REG))", "for k, r in enumerate(REG[::-1]))"),
 ]
 killed = 0
 for title, rel, old, new in MUTANTS:

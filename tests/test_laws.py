@@ -261,3 +261,34 @@ def test_every_brand_style_draws_every_role(name, style, pal):
         kw = {'phase': 90.0} if key in ('busy', 'working') else {}
         a = Bd.render(fn, st, 64, pixel=(style == 'Pixel'), origin=org, **kw)
         assert (a[:, :, 3] > 128).sum() > 40, (name, key)
+
+
+# ---- закон: картинка внутри .cur ровно того размера, что заявлен в записи (29.11: у Brand Pixel 48 лежал 32x32) ----
+def entry_size(n, blob):
+    if blob[:4] == b'\x89PNG':
+        return Image.open(io.BytesIO(blob)).size
+    w, h2 = struct.unpack_from('<ii', blob, 4)
+    return (w, h2 // 2)
+
+
+def test_entry_image_size_matches_declared(built):
+    out, names = built
+    for name in names:
+        for f in os.listdir(os.path.join(out, name)):
+            if not f.endswith(('.cur', '.ani')): continue
+            data = open(os.path.join(out, name, f), 'rb').read()
+            for blob in (ani_frames(data) if f.endswith('.ani') else [data]):
+                for n, _, _, img in cur_entries(blob):
+                    assert entry_size(n, img) == (n, n), (name, f, n, entry_size(n, img))
+
+
+def test_pixel_style_renders_every_size_exactly():
+    name, style, pal = [s for s in BR.SCHEMES if s[1] == 'Pixel'][0]
+    BR.apply(style, pal)
+    st = scheme.Style(True, True)
+    _, key, fn, hs = BR.ROLES[0]
+    org, _ = Bd.place(key, hs, 1.0)
+    for n in Bd.SIZES:
+        a = Bd.render(fn, st, n, pixel=True, origin=org)
+        assert a.shape == (n, n, 4), (n, a.shape)
+        assert (a[:, :, 3] > 128).sum() > n, n      # рисунок не пустой и не обрезан в угол
