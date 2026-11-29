@@ -292,3 +292,6 @@ def test_pixel_style_renders_every_size_exactly():
         a = Bd.render(fn, st, n, pixel=True, origin=org)
         assert a.shape == (n, n, 4), (n, a.shape)
         assert (a[:, :, 3] > 128).sum() > n, n      # рисунок не пустой и не обрезан в угол
+        step = n // 32 if n % 32 == 0 else 2         # «пиксели» - квадратами step x step, без сглаживания на стыках
+        blocks = a.reshape(n // step, step, n // step, step, 4)
+        assert (blocks == blocks[:, :1, :, :1]).all(), (n, step)

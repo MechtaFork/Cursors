@@ -8,7 +8,7 @@ Mouse X.**
 
 [English](README.md)
 
-[![Status](https://img.shields.io/badge/status-1.1.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Status](https://img.shields.io/badge/status-1.2.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 
 </div>
 
@@ -18,7 +18,7 @@ Mouse X.**
 
 ## Схемы
 
-**Базовые (выпуск 1.1.0)** - формы как в концепте курсоров Windows 11: стрелка-наконечник с вырезом, стрелки размера
+**Базовые (выпуск 1.2.0)** - формы как в концепте курсоров Windows 11: стрелка-наконечник с вырезом, стрелки размера
 треугольниками на тонкой ножке. Перекладина на стрелке делает её буквой «A», та же «A» - в кольце «Занят».
 
 | Схема | Вид |
@@ -39,12 +39,28 @@ Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint
 
 ## Установка
 
-Скачайте архив из [Releases](https://github.com/MechtaFork/Cursors/releases/latest) и распакуйте.
+**Windows, проще всего** (с 1.2.0): запустите `MechtaFork-Cursors-Setup-1.2.0.exe` из
+[Releases](https://github.com/MechtaFork/Cursors/releases/latest). Ставит все 24 схемы для текущего пользователя (без прав
+администратора), показывает превью и включает выбранную. Удаление - Параметры -> Приложения, курсоры Windows
+возвращаются. Тихо: `/VERYSILENT /SCHEME="Classic Dark"`. Ещё `winget install MechtaFork.Cursors` и Scoop - когда
+манифесты примут.
+
+**Windows вручную:** скачайте архив из [Releases](https://github.com/MechtaFork/Cursors/releases/latest) и распакуйте.
 
 1. Правый щелчок по `install.inf` в папке схемы -> **Установить** (в Windows 11 сначала **Показать дополнительные параметры**).
 2. Параметры -> Bluetooth и устройства -> Мышь -> Дополнительные параметры мыши -> Указатели -> выбрать схему -> ОК.
 
 Удалить: выбрать другую схему и нажать **Удалить**; папку `C:\Windows\Cursors\<схема>` тоже можно удалить.
+
+**Linux** (X11 и Wayland - GNOME, KDE): распаковать тему из `MechtaFork-Cursors-linux-1.2.0.zip` в `~/.icons/`
+(`tar xzf MechtaFork-Classic-Dark.tar.gz -C ~/.icons`) и выбрать в настройках курсора. Размеры 24-128 px, анимация
+«Занят», имена курсоров X11 и CSS.
+
+**macOS**: открыть `.cape` из `MechtaFork-Cursors-macos-1.2.0.zip` в [Mousecape](https://github.com/alexzielenski/Mousecape)
+и применить. На настоящем Маке не проверено.
+
+**Сайты**: `npm install mechtafork-cursors`, подключить `classic-dark.css` и поставить `class="alx-classic-dark"` на
+`<body>` - PNG 1x/2x с верными точками клика; «Занят» там без анимации (браузеры курсоры не анимируют).
 
 **Mouse X** (Steam): скопировать `MouseX/<схема>.curskin` в `Документы\MouseX` и нажать **Обновить** на вкладке «Сохранённые».
 

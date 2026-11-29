@@ -469,6 +469,7 @@ def schemes(out):
 
 
 def main(out):
+    out = os.path.abspath(out)   # ISCC запускается из папки installer: относительный путь к .iss там не найдётся
     names = schemes(out)
     for name in names:
         sd = os.path.join(out, name)

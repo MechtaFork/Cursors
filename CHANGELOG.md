@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 - 2026-11-29
+
+- Windows installer `MechtaFork-Cursors-Setup-1.2.0.exe`: all 24 schemes for the current user, a page to pick the
+  scheme with a preview, turns it on at once; uninstall brings the Windows cursors back. Silent install with
+  `/SCHEME=`. winget and Scoop manifests.
+- Linux: X11 cursor themes (`.tar.gz`, sizes 24-128, animated busy, X11 and CSS names).
+- macOS: `.cape` files for Mousecape (not tested on a real Mac).
+- Web: PNG 1x/2x + CSS per scheme, npm package `mechtafork-cursors`.
+- Fix: in Brand Pixel the 48 px image was really 32 px (since 1.0.0). Now 48 px is drawn on a 24 px grid with
+  2 px steps.
+
 ## 1.1.0 - 2026-11-29
 
 - 3 new base schemes: Classic Dark Plain, Classic Light Plain, Clear Light Plain - the same as their pairs, but the

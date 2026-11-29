@@ -8,7 +8,7 @@
 
 [Русский](README.ru.md)
 
-[![Status](https://img.shields.io/badge/status-1.1.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Status](https://img.shields.io/badge/status-1.2.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 
 </div>
 
@@ -18,7 +18,7 @@ Code, tests and docs were written by Claude (Anthropic) in Claude Code; ideas, r
 
 ## Schemes
 
-**Base (release 1.1.0)** - the shapes follow the Windows 11 cursor concept: a kite arrow with a notch, resize arrows
+**Base (release 1.2.0)** - the shapes follow the Windows 11 cursor concept: a kite arrow with a notch, resize arrows
 as triangles on a thin shaft. The crossbar on the arrow turns it into an «A», and the busy ring carries the same «A».
 
 | Scheme | Look |
@@ -39,12 +39,28 @@ unavailable, four resize directions, move, alternate, link, location and person.
 
 ## Install
 
-Download a zip from [Releases](https://github.com/MechtaFork/Cursors/releases/latest) and unpack it.
+**Windows, the easy way** (since 1.2.0): run `MechtaFork-Cursors-Setup-1.2.0.exe` from
+[Releases](https://github.com/MechtaFork/Cursors/releases/latest). It installs all 24 schemes for your user (no admin
+rights), shows a preview and turns on the scheme you pick. Uninstall from Settings -> Apps; Windows cursors come back.
+Silent: `MechtaFork-Cursors-Setup-1.2.0.exe /VERYSILENT /SCHEME="Classic Dark"`. Also `winget install MechtaFork.Cursors`
+and Scoop, once the manifests are accepted.
+
+**Windows, by hand:** download a zip from [Releases](https://github.com/MechtaFork/Cursors/releases/latest) and unpack it.
 
 1. Right-click `install.inf` in the scheme folder and choose **Install** (Windows 11: **Show more options** first).
 2. Settings -> Bluetooth & devices -> Mouse -> Additional mouse settings -> Pointers -> pick the scheme -> OK.
 
 To remove it, pick another scheme and press **Delete**; the folder `C:\Windows\Cursors\<scheme>` can go too.
+
+**Linux** (X11 and Wayland - GNOME, KDE): unpack a theme from `MechtaFork-Cursors-linux-1.2.0.zip` into
+`~/.icons/` (`tar xzf MechtaFork-Classic-Dark.tar.gz -C ~/.icons`) and pick it in the system cursor settings. Every theme
+has sizes 24-128 px, the animated busy cursors and the X11/CSS cursor names.
+
+**macOS**: open a `.cape` from `MechtaFork-Cursors-macos-1.2.0.zip` in [Mousecape](https://github.com/alexzielenski/Mousecape)
+and apply it. Not tested on a real Mac.
+
+**Websites**: `npm install mechtafork-cursors`, link `classic-dark.css` and put `class="alx-classic-dark"` on `<body>` -
+PNG 1x/2x with the right click points; busy cursors are static there (browsers do not animate cursors).
 
 **Mouse X** (Steam): copy `MouseX/<scheme>.curskin` to `Documents\MouseX` and press **Refresh** in the Saved tab.
 
@@ -59,7 +75,9 @@ All 24 schemes go to `out/` (about 3 minutes), with two zips and the Mouse X ski
 - `src/scheme.py` - the base shapes and the 17 roles;
 - `src/brand.py`, `src/brand_styles*.py`, `src/brand_scheme.py` - the brand glyphs, styles and palettes;
 - `src/build.py` - `.cur` (six sizes, PNG inside from 64 px), `.ani` (30 frames, one turn a second), `install.inf`;
-- `src/mousex.py` - the Mouse X `.curskin` format (protobuf), with a reader for the tests.
+- `src/mousex.py` - the Mouse X `.curskin` format (protobuf), with a reader for the tests;
+- `src/ports.py` - Linux xcursor themes, macOS `.cape`, web PNG + CSS and the Inno Setup installer with winget and
+  Scoop manifests, all made from the finished `.cur`/`.ani` (`python -I src/ports.py out` after the build).
 
 Sizes are measured, not guessed: each role is scaled so the part you can see on a dark background has one size in
 every scheme, with a small correction for line weight. A Windows `.ani` frame over about 70 KB does not load, so the
