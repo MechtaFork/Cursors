@@ -35,7 +35,10 @@ SITES = {
     'winget': r'https://github\.com/microsoft/winget-pkgs/pull/\d+',
     'gitlab': r'https://gitlab\.com/MechtaFork/Cursors',
 }
-REQUIRED = {'github', 'itch', 'deviantart', 'steam', 'rw'}
+REQUIRED = {'github', 'itch', 'deviantart', 'rw'}
+# Алексей 04.12: с GitHub ссылок на Steam нет - скины Мастерской независимы, совпадают только названия.
+# Слова склеены, чтобы сам этот файл не попадал под свой же закон.
+STEAM = re.compile('steam' + r'community\.com|store\.' + 'steampowered')
 LINK = re.compile(r'\[([^\]]*)\]\(([^)\s]+)\)')
 IMG = re.compile(r'!\[([^\]]*)\]\(([^)\s]+)\)')
 
@@ -73,16 +76,11 @@ def site_rows(text, lang):
 def scheme_rows(text, lang):
     res = {}
     for cells in tables(text, lang)[1]:
-        assert len(cells) == 3, cells
-        (_, steam), = LINK.findall(cells[1])
-        (_, rw), = LINK.findall(cells[2])
+        assert len(cells) == 2, cells
+        (_, rw), = LINK.findall(cells[1])
         assert cells[0] not in res, f'{lang}: схема дважды: {cells[0]}'
-        res[cells[0]] = (steam, rw)
+        res[cells[0]] = rw
     return res
-
-
-def docs_steam():
-    return dict(re.findall(r'^\| (MechtaFork [^|]+?) \| (https://\S+) \|$', read('docs/mousex-workshop-ids.md'), re.M))
 
 
 def docs_rw():
@@ -119,25 +117,38 @@ def test_readme_links_well_formed():
                     assert re.fullmatch(r'https://[A-Za-z0-9.-]+\.[a-z]{2,}(/[^\s<>"]*)?', url), url
                 else:   # ссылка внутри репо - файл есть
                     assert os.path.exists(os.path.join(ROOT, url.split('#')[0])), url
-    assert n > 2 * (12 + 2 * 24)
+    assert n > 2 * (11 + 24)
 
 
 # ---- закон: таблица схем - все 24 схемы из кода, ссылки совпадают с docs/ ----
 def test_readme_scheme_links_match_code_and_docs():
     rows = scheme_rows(EN, 'en')
     assert set(rows) == {n.removeprefix('MechtaFork ') for n in ALL_NAMES}
-    steam, rw = docs_steam(), docs_rw()
-    assert set(steam) == set(ALL_NAMES) and len(rw) == len(ALL_NAMES)
-    for short, (s_url, rw_url) in rows.items():
+    rw = docs_rw()
+    assert len(rw) == len(ALL_NAMES)
+    for short, rw_url in rows.items():
         name = 'MechtaFork ' + short
-        assert site_of(s_url) == 'steam' and s_url == steam[name], name
         slug = 'mechtafork-' + short.lower().replace(' ', '-')
         assert site_of(rw_url) == 'rw' and rw_url == 'https://www.rw-designer.com/cursor-set/' + slug, name
         assert rw_url in rw, name
     # ссылки площадок в первой таблице ведут на одну из схем
     for s, url, _ in site_rows(EN, 'en'):
-        if s == 'steam': assert url in steam.values()
         if s == 'rw': assert url in rw
+
+
+# ---- закон (Алексей 04.12): в публикуемых файлах нет ссылок на Steam; список скинов Мастерской - только в Gitea ----
+def test_no_steam_links_in_published_files():
+    import subprocess
+    drop = re.search(r'^DROP_PATHS=\(([^)]*)\)', read('tools/publish.conf'), re.M)
+    dropped = set(drop.group(1).split()) if drop else set()
+    assert 'docs/mousex-workshop-ids.md' in dropped
+    files = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True, encoding='utf-8').stdout.split()
+    assert 'README.md' in files
+    for text in (EN, RU):
+        assert not STEAM.search(text)
+    bad = [f for f in files if f not in dropped and f.endswith(('.md', '.py', '.txt', '.json', '.html', '.conf', '.sh', '.inf'))
+           and STEAM.search(read(f))]
+    assert not bad, bad
 
 
 # ---- закон: версия в README = версия в коде (build.VERSION для схем, ports.VERSION для установщика и пакетов) ----
