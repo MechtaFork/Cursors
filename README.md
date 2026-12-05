@@ -49,7 +49,7 @@ cursors there.
 | [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 24 cursor sets of 17 cursors, links in the table below |
 | [DeviantArt](https://www.deviantart.com/mechtafork/art/1417965733) | the preview sheet and a link to the release |
 | [ArtStation](https://www.artstation.com/artwork/vzEbaa) | the preview sheet |
-| [KDE Store / Pling](https://www.pling.com/p/2383084) | Linux cursor themes; gnome-look shows the same page |
+| [KDE Store / Pling](https://www.pling.com/p/2383536) | Linux cursor themes; gnome-look shows the same page |
 | [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS for websites |
 | [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | a live demo of the CSS |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, then `scoop install mechtafork/mechtafork-cursors` |

@@ -48,7 +48,7 @@ Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint
 | [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 24 набора по 17 курсоров, ссылки в таблице ниже |
 | [DeviantArt](https://www.deviantart.com/mechtafork/art/1417965733) | лист превью и ссылка на выпуск |
 | [ArtStation](https://www.artstation.com/artwork/vzEbaa) | лист превью |
-| [KDE Store / Pling](https://www.pling.com/p/2383084) | темы курсоров для Linux; gnome-look показывает ту же страницу |
+| [KDE Store / Pling](https://www.pling.com/p/2383536) | темы курсоров для Linux; gnome-look показывает ту же страницу |
 | [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS для сайтов |
 | [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | живое демо CSS |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, потом `scoop install mechtafork/mechtafork-cursors` |
