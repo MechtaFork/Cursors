@@ -128,7 +128,8 @@ def test_readme_scheme_links_match_code_and_docs():
     assert len(rw) == len(ALL_NAMES)
     for short, rw_url in rows.items():
         name = 'MechtaFork ' + short
-        slug = 'mechtafork-' + short.lower().replace(' ', '-')
+        slug = 'mechtafork-' + short   # адреса наборов RW-Designer остались прежними (сайт не переименовывает)
+        slug = slug.lower().replace(' ', '-')
         assert site_of(rw_url) == 'rw' and rw_url == 'https://www.rw-designer.com/cursor-set/' + slug, name
         assert rw_url in rw, name
     # ссылки площадок в первой таблице ведут на одну из схем

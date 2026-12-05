@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 - 2026-12-05
+
+- New name: the project is now MechtaFork Cursors. Every scheme is called «MechtaFork <scheme>» (was «MechtaFork <scheme>»),
+  the zips, installer, npm package (`mechtafork-cursors`), winget (`MechtaFork.Cursors`), Scoop, Linux and macOS files
+  follow. Web CSS classes and variables are now `.mf-<scheme>` and `--mf-<role>` (were `.alx-` and `--alx-`).
+  The cursor images did not change. The uninstaller also resets schemes installed by 1.2.x.
+
 ## 1.2.1 - 2026-11-29
 
 - Fix: in the Mouse X skins the two diagonal resize cursors were swapped (since 1.0.0). Mouse X calls «/»

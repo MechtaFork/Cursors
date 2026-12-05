@@ -6,7 +6,9 @@ import skia, numpy as np
 from scheme import ROLES, Style
 import mousex
 
-VERSION = '1.2.1'   # и в README (значок и раздел «Версия»)
+VERSION = '1.3.0'   # и в README (значок и раздел «Версия»)
+
+BRAND, STEAM_NICK = 'MechtaFork', 'MechtaFork'   # 05.12: дев-имя и игровой ник (Мастерская Steam)
 
 SIZES = [256, 128, 96, 64, 48, 32]
 PAD = 1.6            # запас под обводку слева/сверху (в единицах 32-px сетки)
@@ -270,6 +272,9 @@ def build_scheme(out, brand, dark, alpha, name, sizes=None, roles=None, pixel=Fa
         f.write(HOWTO.format(name=name, ver=VERSION).replace(NL, CRLF))
     mxd = os.path.join(out, 'MouseX', name); os.makedirs(mxd, exist_ok=True)
     with open(os.path.join(mxd, 'skin.curskin'), 'wb') as f: f.write(mousex.curskin(name, mx))
+    # Мастерская Steam - под игровым ником (Алексей 04.12: «в стиме мой игровой ник, в других местах Мечта»); в zip не входит
+    sname = name.replace(BRAND, STEAM_NICK); sd = os.path.join(out, 'MouseX-steam', sname); os.makedirs(sd, exist_ok=True)
+    with open(os.path.join(sd, 'skin.curskin'), 'wb') as f: f.write(mousex.curskin(sname, mx))
     shrunk = {k: v for k, v in sizes_k.items() if v[1] < v[0] - 1e-6}
     if shrunk: print('  уменьшено из-за края:', {k: (round(a, 3), round(b, 3)) for k, (a, b) in shrunk.items()})
     return d

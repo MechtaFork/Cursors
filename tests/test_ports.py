@@ -148,17 +148,17 @@ def test_web_css_and_png(ported):
         sid = name.lower().replace('mechtafork ', '').replace(' ', '-')
         css = open(os.path.join(out, 'web', sid + '.css'), encoding='utf-8').read()
         for key in KEYS:
-            m = re.search(rf'--alx-{key}: url\("{sid}/{key}\.png"\) (\d+) (\d+), ([a-z-]+);', css)
+            m = re.search(rf'--mf-{key}: url\("{sid}/{key}\.png"\) (\d+) (\d+), ([a-z-]+);', css)
             assert m, (name, key)
             assert int(m.group(1)) < 32 and int(m.group(2)) < 32
             data = open(os.path.join(out, name, Bd.FILES[key]), 'rb').read()
             first = ani_frames(data)[0] if Bd.FILES[key].endswith('.ani') else data
             w32 = [e for e in cur_entries(first) if e[0] == 32][0]
             assert (int(m.group(1)), int(m.group(2))) == (w32[1], w32[2]), (name, key)   # та же точка, что у Windows
-            assert f'--alx-{key}-hd: image-set(' in css
+            assert f'--mf-{key}-hd: image-set(' in css
             assert Image.open(os.path.join(out, 'web', sid, f'{key}.png')).size == (32, 32)
             assert Image.open(os.path.join(out, 'web', sid, f'{key}@2x.png')).size == (64, 64)
-        assert f'.alx-{sid} {{' in css and 'cursor: var(--alx-arrow)' in css
+        assert f'.mf-{sid} {{' in css and 'cursor: var(--mf-arrow)' in css
         assert css.count('{') == css.count('}')
     import json
     pkg = json.load(open(os.path.join(out, 'web', 'package.json')))

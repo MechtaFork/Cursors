@@ -8,7 +8,7 @@
 
 [Русский](README.ru.md)
 
-[![Status](https://img.shields.io/badge/status-1.2.1-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Status](https://img.shields.io/badge/status-1.3.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 
 </div>
 
@@ -18,7 +18,7 @@ Code, tests and docs were written by Claude (Anthropic) in Claude Code; ideas, r
 
 ## Schemes
 
-**Base (release 1.2.1)** - the shapes follow the Windows 11 cursor concept: a kite arrow with a notch, resize arrows
+**Base (release 1.3.0)** - the shapes follow the Windows 11 cursor concept: a kite arrow with a notch, resize arrows
 as triangles on a thin shaft. The crossbar on the arrow turns it into an «A», and the busy ring carries the same «A».
 
 | Scheme | Look |
@@ -44,7 +44,7 @@ cursors there.
 
 | Site | What is there |
 | --- | --- |
-| [GitHub Releases](https://github.com/MechtaFork/Cursors/releases/tag/v1.2.1) | 1.2.1: the base and brand zips; the installer, Linux and macOS packages stay 1.2.0 (nothing changed in them) |
+| [GitHub Releases](https://github.com/MechtaFork/Cursors/releases/tag/v1.3.0) | 1.3.0: the base and brand zips, the installer, Linux and macOS packages |
 | [itch.io](https://mechtafork.itch.io/mechtafork-cursors) | the same five files, free |
 | [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 24 cursor sets of 17 cursors, links in the table below |
 | [DeviantArt](https://www.deviantart.com/mechtafork/art/1415462068) | the preview sheet and a link to the release |
@@ -85,10 +85,10 @@ cursors there.
 
 ## Install
 
-**Windows, the easy way** (since 1.2.0): run `MechtaFork-Cursors-Setup-1.2.0.exe` from
+**Windows, the easy way** (since 1.2.0): run `MechtaFork-Cursors-Setup-1.3.0.exe` from
 [Releases](https://github.com/MechtaFork/Cursors/releases/latest). It installs all 24 schemes for your user (no admin
 rights), shows a preview and turns on the scheme you pick. Uninstall from Settings -> Apps; Windows cursors come back.
-Silent: `MechtaFork-Cursors-Setup-1.2.0.exe /VERYSILENT /SCHEME="Classic Dark"`. Scoop works now (see the table above);
+Silent: `MechtaFork-Cursors-Setup-1.3.0.exe /VERYSILENT /SCHEME="Classic Dark"`. Scoop works now (see the table above);
 `winget install MechtaFork.Cursors` will work once the manifest is accepted.
 
 **Windows, by hand:** download a zip from [Releases](https://github.com/MechtaFork/Cursors/releases/latest) and unpack it.
@@ -98,14 +98,14 @@ Silent: `MechtaFork-Cursors-Setup-1.2.0.exe /VERYSILENT /SCHEME="Classic Dark"`.
 
 To remove it, pick another scheme and press **Delete**; the folder `C:\Windows\Cursors\<scheme>` can go too.
 
-**Linux** (X11 and Wayland - GNOME, KDE): unpack a theme from `MechtaFork-Cursors-linux-1.2.0.zip` into
+**Linux** (X11 and Wayland - GNOME, KDE): unpack a theme from `MechtaFork-Cursors-linux-1.3.0.zip` into
 `~/.icons/` (`tar xzf MechtaFork-Classic-Dark.tar.gz -C ~/.icons`) and pick it in the system cursor settings. Every theme
 has sizes 24-128 px, the animated busy cursors and the X11/CSS cursor names.
 
-**macOS**: open a `.cape` from `MechtaFork-Cursors-macos-1.2.0.zip` in [Mousecape](https://github.com/alexzielenski/Mousecape)
+**macOS**: open a `.cape` from `MechtaFork-Cursors-macos-1.3.0.zip` in [Mousecape](https://github.com/alexzielenski/Mousecape)
 and apply it. Not tested on a real Mac.
 
-**Websites**: `npm install mechtafork-cursors`, link `classic-dark.css` and put `class="alx-classic-dark"` on `<body>` -
+**Websites**: `npm install mechtafork-cursors`, link `classic-dark.css` and put `class="mf-classic-dark"` on `<body>` -
 PNG 1x/2x with the right click points; busy cursors are static there (browsers do not animate cursors).
 
 **Mouse X** (Steam): copy `MouseX/<scheme>.curskin` to `Documents\MouseX` and press **Refresh** in the Saved tab.

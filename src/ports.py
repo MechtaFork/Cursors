@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 KEYS = ['arrow', 'help', 'working', 'busy', 'precision', 'text', 'pen', 'unavailable', 'ns', 'we', 'nwse', 'nesw',
         'move', 'up', 'link', 'pin', 'person']           # порядок строки схемы Windows (= scheme.ROLES)
 FILES = {'arrow': 'Pointer.cur', 'help': 'Help.cur', 'working': 'Working.ani', 'busy': 'Busy.ani',
@@ -207,11 +207,11 @@ CSS = {'arrow': 'default', 'help': 'help', 'working': 'progress', 'busy': 'wait'
 
 
 def web_scheme(scheme_dir, name, out):
-    """out/web/<id>/<роль>.png и @2x, out/web/<id>.css: переменные --alx-<роль> и класс .alx-<id> на весь сайт."""
+    """out/web/<id>/<роль>.png и @2x, out/web/<id>.css: переменные --mf-<роль> и класс .mf-<id> на весь сайт."""
     sid = name.lower().replace('mechtafork ', '').replace(' ', '-')
     d = os.path.join(out, 'web', sid); os.makedirs(d, exist_ok=True)
     lines = [f'/* MechtaFork Cursors {VERSION} - {name}. CC BY 4.0, https://github.com/MechtaFork/Cursors */',
-             f'.alx-{sid} {{']
+             f'.mf-{sid} {{']
     for key in KEYS:
         frames, _ = load_role(scheme_dir, key)
         n1, hx, hy, a1 = by_size(frames[0], 32)
@@ -219,17 +219,17 @@ def web_scheme(scheme_dir, name, out):
         Image.fromarray(a1, 'RGBA').save(os.path.join(d, f'{key}.png'), optimize=True)
         Image.fromarray(a2, 'RGBA').save(os.path.join(d, f'{key}@2x.png'), optimize=True)
         u1, u2 = f'url("{sid}/{key}.png")', f'url("{sid}/{key}@2x.png")'
-        lines.append(f'  --alx-{key}: {u1} {hx} {hy}, {CSS[key]};')
-        lines.append(f'  --alx-{key}-hd: image-set({u1} 1x, {u2} 2x) {hx} {hy}, {CSS[key]};')
-    lines += ['  cursor: var(--alx-arrow); cursor: var(--alx-arrow-hd);', '}',
-              f'.alx-{sid} a, .alx-{sid} button, .alx-{sid} [role="button"], .alx-{sid} summary, .alx-{sid} label[for] '
-              '{ cursor: var(--alx-link); cursor: var(--alx-link-hd); }',
-              f'.alx-{sid} input:not([type]), .alx-{sid} input[type="text"], .alx-{sid} input[type="search"], '
-              f'.alx-{sid} input[type="email"], .alx-{sid} input[type="password"], .alx-{sid} textarea, '
-              f'.alx-{sid} [contenteditable="true"] {{ cursor: var(--alx-text); cursor: var(--alx-text-hd); }}',
-              f'.alx-{sid} :disabled, .alx-{sid} [aria-disabled="true"] '
-              '{ cursor: var(--alx-unavailable); cursor: var(--alx-unavailable-hd); }',
-              f'.alx-{sid} [aria-busy="true"] {{ cursor: var(--alx-busy); cursor: var(--alx-busy-hd); }}', '']
+        lines.append(f'  --mf-{key}: {u1} {hx} {hy}, {CSS[key]};')
+        lines.append(f'  --mf-{key}-hd: image-set({u1} 1x, {u2} 2x) {hx} {hy}, {CSS[key]};')
+    lines += ['  cursor: var(--mf-arrow); cursor: var(--mf-arrow-hd);', '}',
+              f'.mf-{sid} a, .mf-{sid} button, .mf-{sid} [role="button"], .mf-{sid} summary, .mf-{sid} label[for] '
+              '{ cursor: var(--mf-link); cursor: var(--mf-link-hd); }',
+              f'.mf-{sid} input:not([type]), .mf-{sid} input[type="text"], .mf-{sid} input[type="search"], '
+              f'.mf-{sid} input[type="email"], .mf-{sid} input[type="password"], .mf-{sid} textarea, '
+              f'.mf-{sid} [contenteditable="true"] {{ cursor: var(--mf-text); cursor: var(--mf-text-hd); }}',
+              f'.mf-{sid} :disabled, .mf-{sid} [aria-disabled="true"] '
+              '{ cursor: var(--mf-unavailable); cursor: var(--mf-unavailable-hd); }',
+              f'.mf-{sid} [aria-busy="true"] {{ cursor: var(--mf-busy); cursor: var(--mf-busy-hd); }}', '']
     css = os.path.join(out, 'web', sid + '.css')
     open(css, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
     return css
@@ -248,8 +248,8 @@ def web_package(out, names):
     readme = ['# MechtaFork Cursors for the web', '',
               'Link a scheme and put its class on `<body>` (or any block):', '',
               '```html', '<link rel="stylesheet" href="node_modules/mechtafork-cursors/classic-dark.css">',
-              '<body class="alx-classic-dark">', '```', '',
-              'Each scheme also defines CSS variables: `cursor: var(--alx-link-hd)` (1x/2x) or `var(--alx-link)`.',
+              '<body class="mf-classic-dark">', '```', '',
+              'Each scheme also defines CSS variables: `cursor: var(--mf-link-hd)` (1x/2x) or `var(--mf-link)`.',
               'Animated Busy/Working are static here (browsers do not animate cursors).', '',
               'Schemes: ' + ', '.join(f'`{s}`' for s in sids), '', 'License: CC BY 4.0 - MechtaFork.', '']
     open(os.path.join(out, 'web', 'README.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(readme))
@@ -401,7 +401,7 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var cur: String; k: Integer;
 begin
   if CurUninstallStep <> usUninstall then exit;
-  if RegQueryStringValue(HKCU, 'Control Panel\Cursors', '', cur) and (Pos('MechtaFork', cur) = 1) then
+  if RegQueryStringValue(HKCU, 'Control Panel\Cursors', '', cur) and ((Pos('MechtaFork', cur) = 1) or (Pos('MechtaFork', cur) = 1)) then
   begin
     for k := 0 to 16 do RegWriteStringValue(HKCU, 'Control Panel\Cursors', RegNames(k), '');
     RegWriteStringValue(HKCU, 'Control Panel\Cursors', '', '');
