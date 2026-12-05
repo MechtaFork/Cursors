@@ -27,7 +27,7 @@ MUTANTS = [
     ('RU README без площадки', 'README.ru.md', "| [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS для сайтов |", "", 'test_readme_same_sites_in_both'),
     ('ссылка itch.io по http', 'README.md', "[itch.io](https://mechtafork", "[itch.io](http://mechtafork", 'test_readme_same_sites_in_both'),
     ('битая разметка ссылки', 'README.md', "[set](https://www.rw-designer.com/cursor-set/mechtafork-brand-acid)", "[set]((https://www.rw-designer.com/cursor-set/mechtafork-brand-acid)", 'test_readme_'),
-    ('в README ссылка на Steam', 'README.md', "| Brand Acid | [set]", "| Brand Acid | [skin](https://steam" + "community.com/sharedfiles/filedetails/?id=3847655207) [set]", 'test_no_steam_links'),
+    ('в README ссылка на Steam', 'README.md', "![All schemes](preview/compare-all-mousex.png)", "![All schemes](preview/compare-all-mousex.png) Mouse X: https://steam" + "community.com/sharedfiles/filedetails/?id=3847655207", 'test_no_steam_links'),
     ('список Мастерской уходит на GitHub', 'tools/publish.conf', "DROP_PATHS=(docs/mousex-workshop-ids.md)", "DROP_PATHS=()", 'test_no_steam_links'),
     ('версия README отстала', 'README.md', "badge/status-1.3.0-", "badge/status-1.2.0-", 'test_readme_version_matches_code'),
     ('значки в две строки', 'README.ru.md', " [![Built with Claude Code]", chr(10) + "[![Built with Claude Code]", 'test_readme_header_rules'),
