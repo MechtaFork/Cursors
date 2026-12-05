@@ -438,7 +438,7 @@ def store_manifests(out, exe):
     """winget (3 файла) и Scoop по готовому установщику: адрес выпуска GitHub v<VERSION>, sha256 файла."""
     sha = hashlib.sha256(open(exe, 'rb').read()).hexdigest().upper()
     url = f'https://github.com/MechtaFork/Cursors/releases/download/v{VERSION}/{os.path.basename(exe)}'
-    w = os.path.join(out, 'installer', 'winget', 'manifests', 'a', 'MechtaFork', 'Cursors', VERSION)
+    w = os.path.join(out, 'installer', 'winget', 'manifests', 'm', 'MechtaFork', 'Cursors', VERSION)   # буква = первая буква издателя
     os.makedirs(w, exist_ok=True)
     head = f'PackageIdentifier: MechtaFork.Cursors\nPackageVersion: {VERSION}\n'
     open(os.path.join(w, 'MechtaFork.Cursors.yaml'), 'w', newline='\n').write(

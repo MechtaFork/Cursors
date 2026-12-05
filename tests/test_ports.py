@@ -198,6 +198,9 @@ def test_installer_compiles(ported):
     exe = os.path.join(os.path.dirname(iss), f'MechtaFork-Cursors-Setup-{P.VERSION}.exe')
     assert os.path.getsize(exe) > 100_000
     w, s = P.store_manifests(out, exe)
+    # 05.12: путь в winget-pkgs - manifests/<первая буква издателя>/<издатель>/<пакет>/<версия> (после смены ника была «a»)
+    parts = os.path.normpath(w).split(os.sep)
+    assert parts[-5:] == ['manifests', 'm', 'MechtaFork', 'Cursors', P.VERSION], parts[-5:]
     inst = open(os.path.join(w, 'MechtaFork.Cursors.installer.yaml')).read()
     import hashlib
     sha = hashlib.sha256(open(exe, 'rb').read()).hexdigest().upper()
