@@ -66,6 +66,26 @@ def hero(out, name, path):
     return path
 
 
+def thumb(out, name, path):
+    """Квадратный значок (логотип KDE Store / Pling): фон обложки и четыре курсора 2x2, без текста - ничего не обрезано."""
+    W = 600
+    im = Image.new('RGB', (W, W), BG_DARK)
+    d = ImageDraw.Draw(im)
+    for i in range(W):
+        t = i / W
+        d.line([(0, i), (W, i)], fill=(int(28 + 30 * t), int(36 + 40 * t), int(74 + 80 * t)))
+    for i, key in enumerate(['arrow', 'link', 'busy', 'text']):
+        c = icon(os.path.join(out, name), key, 256)
+        c = c.crop(c.getbbox())
+        k = min(200 / c.width, 200 / c.height, 1)
+        if k < 1:
+            c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS)
+        cx, cy = 165 + (i % 2) * 270, 165 + (i // 2) * 270
+        im.paste(c, (cx - c.width // 2, cy - c.height // 2), c)
+    im.save(path, optimize=True)
+    return path
+
+
 def main(out, dst):
     os.makedirs(dst, exist_ok=True)
     names = P.schemes(out)
@@ -75,6 +95,7 @@ def main(out, dst):
              'Classic Dark Plain', 'Classic Light Plain', 'Clear Light Plain']
     base.sort(key=lambda n: order.index(n.replace('MechtaFork ', '')) if n.replace('MechtaFork ', '') in order else 99)
     print(hero(out, 'MechtaFork Classic Dark', os.path.join(dst, 'showcase-cover.png')))
+    print(thumb(out, 'MechtaFork Classic Dark', os.path.join(dst, 'showcase-thumb.png')))
     print(grid(out, base, 'Base schemes', os.path.join(dst, 'showcase-base.png')))
     print(grid(out, brand, 'Brand schemes', os.path.join(dst, 'showcase-brand.png'), m=56))
 
