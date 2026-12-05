@@ -53,7 +53,7 @@ cursors there.
 | [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS for websites |
 | [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | a live demo of the CSS |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, then `scoop install mechtafork/mechtafork-cursors` |
-| [winget](https://github.com/microsoft/winget-pkgs/pull/492422) | soon: the manifest waits for a moderator |
+| [winget](https://github.com/microsoft/winget-pkgs/pull/497725) | soon: the manifest waits for a moderator |
 | [GitLab](https://gitlab.com/MechtaFork/Cursors) | a mirror of the source |
 
 | Scheme | RW-Designer |

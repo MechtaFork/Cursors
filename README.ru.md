@@ -52,7 +52,7 @@ Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint
 | [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS для сайтов |
 | [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | живое демо CSS |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, потом `scoop install mechtafork/mechtafork-cursors` |
-| [winget](https://github.com/microsoft/winget-pkgs/pull/492422) | скоро: манифест ждёт модератора |
+| [winget](https://github.com/microsoft/winget-pkgs/pull/497725) | скоро: манифест ждёт модератора |
 | [GitLab](https://gitlab.com/MechtaFork/Cursors) | зеркало исходников |
 
 | Схема | RW-Designer |
