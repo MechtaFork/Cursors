@@ -67,7 +67,7 @@ cursors there.
 | [ArtStation](https://www.artstation.com/artwork/vzEbaa) | the preview sheets, Mode 2.0 included |
 | [KDE Store / Pling](https://www.pling.com/p/2383536) | Linux cursor themes, all 29 schemes of 2.0.0; gnome-look shows the same page |
 | [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS for websites, all 29 schemes |
-| [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | a live demo of the CSS (1.2.0 for now) |
+| [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | a live demo of the CSS, all 29 schemes |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, then `scoop install mechtafork/mechtafork-cursors` |
 | [winget](https://github.com/microsoft/winget-pkgs/pull/498626) | soon: the manifest waits for a moderator |
 | [GitLab](https://gitlab.com/MechtaFork/Cursors) | a mirror of the source |

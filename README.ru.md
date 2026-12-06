@@ -66,7 +66,7 @@ Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint
 | [ArtStation](https://www.artstation.com/artwork/vzEbaa) | листы превью, Mode 2.0 тоже |
 | [KDE Store / Pling](https://www.pling.com/p/2383536) | темы курсоров для Linux, все 29 схем 2.0.0; gnome-look показывает ту же страницу |
 | [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS для сайтов, все 29 схем |
-| [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | живое демо CSS (пока 1.2.0) |
+| [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | живое демо CSS, все 29 схем |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, потом `scoop install mechtafork/mechtafork-cursors` |
 | [winget](https://github.com/microsoft/winget-pkgs/pull/498626) | скоро: манифест ждёт модератора |
 | [GitLab](https://gitlab.com/MechtaFork/Cursors) | зеркало исходников |
