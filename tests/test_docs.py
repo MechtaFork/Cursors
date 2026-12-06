@@ -251,8 +251,9 @@ def check_inf(raw, name, files_present=None):
         assert sec.strip() in secs
     strings = {k: unq(v) for k, v in keyvals(secs['Strings']).items()}
     assert dd['Scheme.Cur'] == '10,"%CUR_DIR%"'                  # %10% = C:\Windows
-    # имя схемы: как папка, латиница без символов, которые ломают INF и строку реестра
-    assert re.fullmatch(r'[A-Za-z0-9 ]{1,60}', name), name
+    # имя схемы: как папка, латиница без символов, которые ломают INF и строку реестра; точка - только в номере
+    # версии между цифрами («Mode 2.0», 06.12): папка не кончается точкой, SetupAPI ниже разбирает такой INF
+    assert len(name) <= 60 and re.fullmatch(r'[A-Za-z0-9 ]+(?:(?<=[0-9])\.[0-9][A-Za-z0-9 ]*)?', name), name
     assert strings == {'CUR_DIR': 'Cursors' + BS + name, 'SCHEME_NAME': name}
     for tok in re.findall(r'%([^%\s]*)%', text.split('[Strings]')[0]):
         assert tok == '10' or tok in strings, f'%{tok}% не определён в [Strings]'

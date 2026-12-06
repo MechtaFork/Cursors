@@ -34,6 +34,20 @@ as triangles on a thin shaft. The crossbar on the arrow turns it into an «A», 
 **Brand `</>`** - a separate download: 10 styles in the logo palette (Solid, Neon, Glass, Flat, Chevron, Volume,
 Sticker, Thin, Double, Pixel) and 5 palettes in the Solid style (Turquoise, Pink Mint, Sunset, Ice, Acid).
 
+**Mode 2.0** (coming in 1.4.0, not released yet) - 5 schemes in the colours of the MechtaFork 2.0 brand: deep
+dark teal, amber, cream and pink. The same shapes and sizes as the base schemes, a thin amber line along the arrow, and
+the MechtaFork fork sign in the busy ring instead of the «A».
+
+| Scheme | Look |
+| --- | --- |
+| Mode 2.0 Dark | dark teal body, cream outline, amber details |
+| Mode 2.0 Light | cream body, near-black outline, dark amber details |
+| Mode 2.0 Amber | amber body, near-black outline |
+| Mode 2.0 Ember | dark teal body with an amber outline |
+| Mode 2.0 Rose | Mode 2.0 Dark with pink details |
+
+![Mode 2.0](preview/mode2-collage.png)
+
 Each scheme has all 17 Windows roles: normal, help, working in background, busy, precision, text, handwriting,
 unavailable, four resize directions, move, alternate, link, location and person.
 
@@ -116,10 +130,12 @@ PNG 1x/2x with the right click points; busy cursors are static there (browsers d
 uv run --no-project --with skia-python --with numpy --with "pillow>=11.3" python -I src/build.py out
 ```
 
-All 24 schemes go to `out/` (about 3 minutes), with two zips and the Mouse X skins in `out/MouseX`.
+All 24 schemes and the 5 Mode 2.0 schemes go to `out/` (about 3 minutes), with three zips and the Mouse X skins in
+`out/MouseX` (`src/build.py out mode2` builds only Mode 2.0).
 
 - `src/scheme.py` - the base shapes and the 17 roles;
 - `src/brand.py`, `src/brand_styles*.py`, `src/brand_scheme.py` - the brand glyphs, styles and palettes;
+- `src/mode2.py` - the Mode 2.0 palettes, the fork sign and the roles drawn with them;
 - `src/build.py` - `.cur` (six sizes, PNG inside from 64 px), `.ani` (30 frames, one turn a second), `install.inf`;
 - `src/mousex.py` - the Mouse X `.curskin` format (protobuf), with a reader for the tests;
 - `src/ports.py` - Linux xcursor themes, macOS `.cape`, web PNG + CSS and the Inno Setup installer with winget and
@@ -141,6 +157,10 @@ point; every role hits its target size; see-through schemes really show through;
 13 roles; the build gives the same bytes twice; every `install.inf` (all 24, and the ones in the release zip) parses
 right and Windows SetupAPI reads the same sections, folder and scheme name from it (read only, nothing is installed);
 both READMEs list the same sites, every link has the right form and matches `docs/`, the version matches the code.
+Mode 2.0: every colour pair (fill and outline, sign and its outline, arc and track) reaches 3:1 and each shape is seen
+whole on a dark and on a white window; the visible size of each role stays inside the range of the 1.x schemes; the
+fork stays inside the busy ring; and the 24 older schemes build to the same bytes as release 1.3.0
+(`tests/golden-1.3.0.json`).
 
 ## License
 

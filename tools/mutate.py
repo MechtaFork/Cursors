@@ -3,6 +3,7 @@
 import os, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+M2 = 'tests/test_mode2.py'
 MUTANTS = [
     ('порядок INF наоборот', 'src/build.py', "order = [k for _, k, _, _ in roles]", "order = [k for _, k, _, _ in roles][::-1]"),
     ('точка клика мимо', 'src/build.py', "hx, hy = min(n - 1, round(hot[0] * s))", "hx, hy = min(n - 1, round(hot[0] * s) + n // 3)"),
@@ -35,20 +36,63 @@ MUTANTS = [
     ('INF: не в папку Windows', 'src/build.py', 'Scheme.Cur = 10,"%CUR_DIR%"', 'Scheme.Cur = 11,"%CUR_DIR%"', 'test_inf_'),
     ('INF: файл не копируется', 'src/build.py', "files = NL.join(FILES[k] for k in order)", "files = NL.join(FILES[k] for k in order[1:])", 'test_inf_'),
     ('INF: имя схемы в реестре другое', 'src/build.py', 'Schemes","%SCHEME_NAME%"', 'Schemes","%CUR_DIR%"', 'test_inf_'),
+    # 06.12 Mode 2.0: шестое поле - файл законов; гоняется только закон из пятого поля (-k), он и должен упасть
+    ('Mode2: роль потеряна', 'src/mode2.py', "for title, key, _, hs in S.ROLES]", "for title, key, _, hs in S.ROLES[:-1]]",
+     'test_mode2_all_roles_inf_and_version', M2),
+    ('Mode2: в README.txt версия выпуска', 'src/build.py', "                                 ver=NEXT_VERSION))",
+     "                                 ver=VERSION))", 'test_mode2_all_roles_inf_and_version', M2),
+    ('Mode2: битый заголовок BMP', 'src/build.py', "hdr = struct.pack('<IiiHHIIiiII', 40,", "hdr = struct.pack('<IiiHHIIiiII', 41,",
+     'test_mode2_windows_loads_every_file', M2),
+    # у Mode 2.0 кадры с PNG и так влезают в предел - ломаем оба места: без PNG внутри и без обрезки размеров
+    ('Mode2: кадр .ani без предела', 'src/build.py',
+     ("PNG_FROM = 64   #", "if max(map(len, frames)) <= ANI_FRAME_MAX or len(ani_sizes) == 1: break"),
+     ("PNG_FROM = 999   #", "break"), 'test_mode2_ani_frames_fit', M2),
+    ('Mode2: точки клика переставлены', 'src/mode2.py', "ROLES = [(title, key, FNS[key], hs) for", "ROLES = [(title, key, FNS[key], hs[::-1]) for",
+     'test_mode2_hotspots_and_edges', M2),
+    ('Mode2: крупнее цели', 'src/build.py', "norm_k(fn, st_m, key, hs, TARGET[key], pixel)",
+     "norm_k(fn, st_m, key, hs, TARGET[key] * (1.12 if look else 1), pixel)", 'test_mode2_sizes_like_old_schemes', M2),
+    ('Mode2: обводка цвета тела', 'src/mode2.py', "edge=CREAM_INK, ow=0.85, mark=AMBER, mark_edge=DEEP",
+     "edge=TEAL_HI, ow=0.85, mark=AMBER, mark_edge=DEEP", 'test_mode2_contrast_pairs', M2),
+    ('Mode2: «?» без своей обводки', 'src/mode2.py', "    S.solid(c, st.marks(), q, s, flat(st.mark), corner=0)",
+     "    S.solid(c, st, q, s, flat(st.mark), corner=0)", 'test_mode2_shape_visible_on_dark_and_light', M2),
+    ('Mode2: развилка шире кольца', 'src/mode2.py', "FORK_H, FORK_W = 8.2, 1.5", "FORK_H, FORK_W = 10.4, 1.5",
+     'test_mode2_fork_inside_busy_ring', M2),
+    ('Mode2: кольцо без развилки', 'src/mode2.py', "    if st.ring_A and st.ring_mark == 'fork':", "    if False:",
+     'test_mode2_fork_inside_busy_ring', M2),
+    ('Mode2: диагонали наоборот', 'src/mode2.py', "'nwse': r_nwse, 'nesw': r_nesw", "'nwse': r_nesw, 'nesw': r_nwse",
+     'test_mode2_mousex_skins', M2),
+    ('старая Classic Dark изменилась', 'src/scheme.py', "self.edge = rgb((0xd4, 0xd4, 0xd9))", "self.edge = rgb((0xd4, 0xd4, 0xda))",
+     'test_old_schemes_unchanged_fixture_build', M2),
+    ('отпечаток с временем AVIF', 'tools/golden_v130.py', "b[i + 8:i + 8 + 2 * n] = bytes(2 * n)", "pass",
+     'test_golden_digest_ignores_only_avif_time', M2),
+    ('веб: точка в классе CSS', 'src/ports.py', "replace(' 2.0', '2')", "replace(' 2.0', ' 2.0')", 'test_web_id_and_ports', M2),
+    ('установщик: всегда 24 схемы', 'src/ports.py', "en.PickDesc=All {count} schemes", "en.PickDesc=All 24 schemes",
+     'test_web_id_and_ports', M2),
+    ('Mode2: прозрачность забыта', 'src/mode2.py', "        if alpha < 1.0:   # прозрачное тело", "        if False:   # прозрачное тело",
+     'test_style2_variant_branches', M2),
 ]
-killed = 0
-for title, rel, old, new, *expect in MUTANTS:
+only = sys.argv[1] if len(sys.argv) > 1 else ''   # mode2 - только мутанты законов test_mode2.py, иначе часть названия
+killed = total = 0
+for title, rel, old, new, *rest in MUTANTS:
+    expect, target = rest[:1], (rest[1] if len(rest) > 1 else None)
+    if only and not (only == 'mode2' and target == M2) and only not in title: continue
+    total += 1
     p = os.path.join(ROOT, rel)
     src = open(p, encoding='utf-8', newline='').read()
-    assert src.count(old) == 1, (title, old)
+    olds, news = (old, new) if isinstance(old, tuple) else ((old,), (new,))   # несколько мест одного файла
+    mut = src
+    for o, n in zip(olds, news):
+        assert mut.count(o) == 1, (title, o)
+        mut = mut.replace(o, n)
     try:
-        open(p, 'w', encoding='utf-8', newline='').write(src.replace(old, new))
-        r = subprocess.run([sys.executable, '-I', '-m', 'pytest', '-x', '-q', '-p', 'no:cacheprovider', '-rf', 'tests'],
+        open(p, 'w', encoding='utf-8', newline='').write(mut)
+        args = [target, '-k', expect[0]] if target else ['-x', 'tests']
+        r = subprocess.run([sys.executable, '-I', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rf'] + args,
                            cwd=ROOT, capture_output=True, text=True)
     finally:
         open(p, 'w', encoding='utf-8', newline='').write(src)
     dead = r.returncode != 0 and all(f'::{e}' in r.stdout for e in expect)   # упал ровно нужный закон
     killed += dead
     print(('убит   ' if dead else 'ЖИВ    ') + title, flush=True)
-print(f'{killed}/{len(MUTANTS)} убито')
-sys.exit(0 if killed == len(MUTANTS) else 1)
+print(f'{killed}/{total} убито')
+sys.exit(0 if killed == total else 1)

@@ -206,9 +206,15 @@ CSS = {'arrow': 'default', 'help': 'help', 'working': 'progress', 'busy': 'wait'
        'pin': 'pointer', 'person': 'pointer'}
 
 
+def web_id(name):
+    """Имя схемы для CSS и папок веба: «MechtaFork Classic Dark» -> classic-dark, «MechtaFork Mode 2.0 Dark» -> mode2-dark
+    (точка в имени класса CSS ломает селектор .mf-mode-2.0-dark)."""
+    return name.lower().replace('mechtafork ', '').replace(' 2.0', '2').replace(' ', '-')
+
+
 def web_scheme(scheme_dir, name, out):
     """out/web/<id>/<роль>.png и @2x, out/web/<id>.css: переменные --mf-<роль> и класс .mf-<id> на весь сайт."""
-    sid = name.lower().replace('mechtafork ', '').replace(' ', '-')
+    sid = web_id(name)
     d = os.path.join(out, 'web', sid); os.makedirs(d, exist_ok=True)
     lines = [f'/* MechtaFork Cursors {VERSION} - {name}. CC BY 4.0, https://github.com/MechtaFork/Cursors */',
              f'.mf-{sid} {{']
@@ -237,14 +243,14 @@ def web_scheme(scheme_dir, name, out):
 
 def web_package(out, names):
     pkg = {'name': 'mechtafork-cursors', 'version': VERSION, 'description':
-           'Windows 11 concept style cursors for websites: 24 schemes, 17 roles, PNG 1x/2x + CSS.',
+           f'Windows 11 concept style cursors for websites: {len(names)} schemes, 17 roles, PNG 1x/2x + CSS.',
            'license': 'CC-BY-4.0', 'homepage': 'https://github.com/MechtaFork/Cursors',
            'repository': {'type': 'git', 'url': 'https://github.com/MechtaFork/Cursors.git'},
            'keywords': ['cursor', 'cursors', 'css', 'windows-11', 'ui'], 'files': ['*.css', '*/*.png', 'README.md'],
            'style': 'classic-dark.css'}
     open(os.path.join(out, 'web', 'package.json'), 'w', encoding='utf-8', newline='\n').write(
         json.dumps(pkg, indent=2) + '\n')
-    sids = [n.lower().replace('mechtafork ', '').replace(' ', '-') for n in names]
+    sids = [web_id(n) for n in names]
     readme = ['# MechtaFork Cursors for the web', '',
               'Link a scheme and put its class on `<body>` (or any block):', '',
               '```html', '<link rel="stylesheet" href="node_modules/mechtafork-cursors/classic-dark.css">',
@@ -300,10 +306,10 @@ Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 
 [CustomMessages]
 en.PickTitle=Cursor scheme
-en.PickDesc=All 24 schemes are installed. Pick the one to turn on now.
+en.PickDesc=All {count} schemes are installed. Pick the one to turn on now.
 en.Apply=Turn on the selected scheme now
 ru.PickTitle=Схема курсоров
-ru.PickDesc=Ставятся все 24 схемы. Выбери, какую включить сейчас.
+ru.PickDesc=Ставятся все {count} схемы. Выбери, какую включить сейчас.
 ru.Apply=Включить выбранную схему сейчас
 
 [Files]
@@ -437,6 +443,7 @@ def installer_iss(out, names):
 def store_manifests(out, exe):
     """winget (3 файла) и Scoop по готовому установщику: адрес выпуска GitHub v<VERSION>, sha256 файла."""
     sha = hashlib.sha256(open(exe, 'rb').read()).hexdigest().upper()
+    n = len(schemes(out))   # 24 в 1.3.0, с Mode 2.0 - 29
     url = f'https://github.com/MechtaFork/Cursors/releases/download/v{VERSION}/{os.path.basename(exe)}'
     w = os.path.join(out, 'installer', 'winget', 'manifests', 'm', 'MechtaFork', 'Cursors', VERSION)   # буква = первая буква издателя
     os.makedirs(w, exist_ok=True)
@@ -450,9 +457,9 @@ def store_manifests(out, exe):
     open(os.path.join(w, 'MechtaFork.Cursors.locale.en-US.yaml'), 'w', newline='\n').write(
         head + 'PackageLocale: en-US\nPublisher: MechtaFork\nPackageName: MechtaFork Cursors\nLicense: CC-BY-4.0\n'
         'PackageUrl: https://github.com/MechtaFork/Cursors\n'
-        'ShortDescription: Windows 11 concept style cursor schemes - 24 schemes, 17 roles, up to 256 px, animated.\n'
+        f'ShortDescription: Windows 11 concept style cursor schemes - {n} schemes, 17 roles, up to 256 px, animated.\n'
         'Tags:\n- cursors\n- customization\n- windows-11\nManifestType: defaultLocale\nManifestVersion: 1.6.0\n')
-    scoop = {'version': VERSION, 'description': 'Windows 11 concept style cursor schemes (24 schemes, 17 roles).',
+    scoop = {'version': VERSION, 'description': f'Windows 11 concept style cursor schemes ({n} schemes, 17 roles).',
              'homepage': 'https://github.com/MechtaFork/Cursors', 'license': 'CC-BY-4.0', 'url': url,
              'hash': sha.lower(),
              'installer': {'script': ['Start-Process "$dir\\$fname" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES"'
