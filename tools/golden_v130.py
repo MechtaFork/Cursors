@@ -3,8 +3,10 @@
 #            те же байты .cur/.ani/install.inf/README.txt);
 #   fixture: те же отпечатки четырёх схем, как их собирает фикстура tests (без поправки краски) - кодом main 825b3ab.
 # Скин Mouse X: в AVIF анимации лежит время создания (mvhd/tkhd/mdhd) - его обнуляем перед отпечатком.
+# README.txt схемы: первая строка «<схема> <версия> - MechtaFork Cursors» - версию выпуска (2.0.0 с 06.12) приводим к 1.3.0,
+#   остальные байты README должны совпасть.
 #   uv run --no-project --with skia-python --with numpy --with "pillow>=11.3" python -I tools/golden_v130.py <src main> <out 1.3.0> <tmp>
-import hashlib, json, os, struct, sys
+import hashlib, json, os, re, struct, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CURSOR_FILES = ('.cur', '.ani', '.inf', '.txt')
@@ -23,9 +25,18 @@ def no_avif_time(data):
     return bytes(b)
 
 
+VER_LINE = re.compile(rb' \d+\.\d+\.\d+ - MechtaFork Cursors \(')
+
+
+def as_v130(data):
+    """README.txt схемы с версией 1.3.0 вместо нынешней (только в первой строке, один раз)."""
+    return VER_LINE.sub(b' 1.3.0 - MechtaFork Cursors (', data, count=1)
+
+
 def digest(path):
     data = open(path, 'rb').read()
     if path.endswith('.curskin'): data = no_avif_time(data)
+    if path.endswith('README.txt'): data = as_v130(data)
     return hashlib.sha256(data).hexdigest()
 
 

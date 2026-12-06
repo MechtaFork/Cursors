@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-VERSION = '1.3.0'
+VERSION = '2.0.0'   # = build.VERSION (закон test_versions_agree); ports не импортирует build - тот тянет skia
 KEYS = ['arrow', 'help', 'working', 'busy', 'precision', 'text', 'pen', 'unavailable', 'ns', 'we', 'nwse', 'nesw',
         'move', 'up', 'link', 'pin', 'person']           # порядок строки схемы Windows (= scheme.ROLES)
 FILES = {'arrow': 'Pointer.cur', 'help': 'Help.cur', 'working': 'Working.ani', 'busy': 'Busy.ani',
@@ -418,12 +418,10 @@ end;
 '''
 
 
-def installer_iss(out, names):
-    """out/installer/MechtaFork-Cursors.iss + previewN.bmp; пути к схемам - относительно out."""
-    d = os.path.join(out, 'installer'); os.makedirs(d, exist_ok=True)
+def iss_text(names):
+    """Сценарий Inno Setup на схемы names (папки - соседи папки installer, превью previewN.bmp рядом со сценарием)."""
     files, reg, nm = [], [], []
     for i, name in enumerate(names):
-        preview_bmp(os.path.join(out, name), os.path.join(d, f'preview{i}.bmp'))
         files.append(f'Source: "preview{i}.bmp"; Flags: dontcopy')
         for key in KEYS:
             files.append(f'Source: "..\\{name}\\{FILES[key]}"; DestDir: "{{app}}\\{name}"')
@@ -433,11 +431,42 @@ def installer_iss(out, names):
         nm.append(f"  Names[{i}] := '{name}';")
     regnames = '\n'.join(f"    {k}: Result := '{r}';" for k, r in enumerate(REG))
     fileof = '\n'.join(f"    {k}: Result := '{FILES[key]}';" for k, key in enumerate(KEYS))
-    iss = ISS.format(ver=VERSION, files='\n'.join(files) + '\n', reg='\n'.join(reg) + '\n', count=len(names),
-                     regnames=regnames, fileof=fileof, names='\n'.join(nm))
+    return ISS.format(ver=VERSION, files='\n'.join(files) + '\n', reg='\n'.join(reg) + '\n', count=len(names),
+                      regnames=regnames, fileof=fileof, names='\n'.join(nm))
+
+
+def installer_iss(out, names):
+    """out/installer/MechtaFork-Cursors.iss + previewN.bmp; пути к схемам - относительно out."""
+    d = os.path.join(out, 'installer'); os.makedirs(d, exist_ok=True)
+    for i, name in enumerate(names):
+        preview_bmp(os.path.join(out, name), os.path.join(d, f'preview{i}.bmp'))
     p = os.path.join(d, 'MechtaFork-Cursors.iss')
-    open(p, 'w', encoding='utf-8-sig', newline='\r\n').write(iss)
+    open(p, 'w', encoding='utf-8-sig', newline='\r\n').write(iss_text(names))
     return p
+
+
+ISCC = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'Inno Setup 6', 'ISCC.exe')
+
+
+def compile_installer(iss):
+    """ISCC без окна; его вывод (строки «Compressing: <файл>» - что легло в установщик) - в iscc.log рядом. Путь к .exe."""
+    import subprocess
+    d = os.path.dirname(iss)
+    r = subprocess.run([ISCC, iss], capture_output=True, text=True, cwd=d, creationflags=0x08000000)   # CREATE_NO_WINDOW
+    open(os.path.join(d, 'iscc.log'), 'w', encoding='utf-8', newline='\n').write(r.stdout + r.stderr)
+    if r.returncode: raise RuntimeError('ISCC: ' + (r.stdout + r.stderr)[-2000:])
+    return os.path.join(d, f'MechtaFork-Cursors-Setup-{VERSION}.exe')
+
+
+def iscc_packed(d):
+    """Файлы, которые ISCC положил в установщик (по iscc.log в папке d): пути относительно папки над installer."""
+    base = os.path.dirname(os.path.abspath(d))
+    res = []
+    for line in open(os.path.join(d, 'iscc.log'), encoding='utf-8'):
+        line = line.strip()
+        if line.startswith('Compressing: '):
+            res.append(os.path.relpath(line[len('Compressing: '):], base).replace(os.sep, '/'))
+    return res
 
 
 def store_manifests(out, exe):
@@ -487,11 +516,8 @@ def main(out):
         print(name, 'ok')
     web_package(out, names)
     iss = installer_iss(out, names)
-    iscc = os.path.join(os.environ.get('LOCALAPPDATA', ''), 'Programs', 'Inno Setup 6', 'ISCC.exe')
-    if os.path.exists(iscc):   # сборка установщика и манифестов winget/Scoop
-        import subprocess
-        subprocess.run([iscc, '/Q', iss], check=True, cwd=os.path.dirname(iss))
-        exe = os.path.join(os.path.dirname(iss), f'MechtaFork-Cursors-Setup-{VERSION}.exe')
+    if os.path.exists(ISCC):   # сборка установщика и манифестов winget/Scoop
+        exe = compile_installer(iss)
         print(exe, store_manifests(out, exe))
     for sub in ('linux', 'macos'):   # архивы выпуска: все темы Linux одним zip, все .cape одним zip
         import zipfile

@@ -46,7 +46,7 @@ def contrast(a, b):
     return (lb + 0.05) / (la + 0.05)
 
 
-# ---- закон: 5 схем, каждая - 17 ролей в порядке строки схемы Windows, INF разбирает SetupAPI, версия 1.4.0 ----
+# ---- закон: 5 схем, каждая - 17 ролей в порядке строки схемы Windows, INF разбирает SetupAPI, версия выпуска ----
 def test_mode2_all_roles_inf_and_version(m2built):
     assert len(NAMES) == len(set(NAMES)) and 4 <= len(NAMES) <= 6
     assert all(n.startswith('MechtaFork Mode 2.0 ') and n.isascii() for n in NAMES)   # путь в реестре/INF - латиница
@@ -59,7 +59,7 @@ def test_mode2_all_roles_inf_and_version(m2built):
         check_inf(files['install.inf'], name, files)
         assert files['install.inf'] == Bd.inf_text(name, KEYS).encode('utf-16')
         if sys.platform == 'win32': setupapi_check(os.path.join(d, 'install.inf'), name)
-        assert f'{name} {Bd.NEXT_VERSION} ' in files['README.txt'].decode('utf-8-sig')
+        assert files['README.txt'].decode('utf-8-sig').startswith(f'{name} {Bd.VERSION} - MechtaFork Cursors (')
 
 
 # ---- закон: Windows открывает каждый файл 32-256 (LoadImageW) и целиком (LoadCursorFromFileW); дескрипторы освобождаются ----
@@ -309,3 +309,15 @@ def test_style2_variant_branches():
     assert m.edge == clear.mark_edge and scheme.skia.ColorGetA(m.fill_top) == 255
     a = render(M.r_working, clear, 64, phase=10)
     assert ((a[:, :, 3] > 100) & (a[:, :, 3] < 200)).sum() > 50   # тело и дорожка кольца просвечивают
+
+
+# ---- закон (2.0.0): установщик собирается со схемами Mode 2.0 (точка и пробелы в путях) - по журналу ISCC в нём
+# каждая схема целиком (17 файлов) и её превью; .exe не запускается ----
+@pytest.mark.skipif(not os.path.exists(P.ISCC), reason='нет Inno Setup')
+def test_installer_compiles_with_mode2(m2built):
+    iss = P.installer_iss(m2built, NAMES)
+    exe = P.compile_installer(iss)
+    assert os.path.basename(exe) == f'MechtaFork-Cursors-Setup-{Bd.VERSION}.exe' and os.path.getsize(exe) > 100_000
+    packed = P.iscc_packed(os.path.dirname(iss))
+    want = [f'installer/preview{i}.bmp' for i in range(len(NAMES))] + [f'{n}/{Bd.FILES[k]}' for n in NAMES for k in KEYS]
+    assert sorted(packed) == sorted(want), sorted(set(want) ^ set(packed))[:5]

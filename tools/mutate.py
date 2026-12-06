@@ -4,6 +4,7 @@ import os, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M2 = 'tests/test_mode2.py'
+REL = 'tests/test_release.py'
 MUTANTS = [
     ('порядок INF наоборот', 'src/build.py', "order = [k for _, k, _, _ in roles]", "order = [k for _, k, _, _ in roles][::-1]"),
     ('точка клика мимо', 'src/build.py', "hx, hy = min(n - 1, round(hot[0] * s))", "hx, hy = min(n - 1, round(hot[0] * s) + n // 3)"),
@@ -15,7 +16,7 @@ MUTANTS = [
     ('BMP не перевёрнут', 'src/build.py', "xor = a[::-1].tobytes()", "xor = a.tobytes()"),
     ('видимость без фона', 'src/build.py', "> VISIBLE_DL", "> -1000"),
     ('размер без цели', 'src/build.py', "nk = k * target / m", "nk = k"),
-    ('Plain с «A»', 'src/build.py', "st = Style(dark, brand, alpha); st.ring_A = ring_a", "st = Style(dark, brand, alpha)"),
+    ('Plain с «A»', 'src/build.py', "st = make(alpha); st.ring_A = ring_a", "st = make(alpha)"),
     ('Plain меряется без «A»', 'src/build.py', "if alpha < 1.0 or not ring_a else st", "if alpha < 1.0 else st"),
     ('пиксели 48 от 32', 'src/build.py', "step = n // 32 if n % 32 == 0 else", "step = n // 32 if True else"),
     ('xcursor без премножения', 'src/ports.py', "rgb = (f[:, :, :3] * al + 127) // 255", "rgb = f[:, :, :3]"),
@@ -25,12 +26,12 @@ MUTANTS = [
     ('CSS точка клика 2x', 'src/ports.py', "lines.append(f'  --mf-{key}: {u1} {hx} {hy}, {CSS[key]};')", "lines.append(f'  --mf-{key}: {u1} {hx * 2} {hy * 2}, {CSS[key]};')"),
     ('установщик: порядок значений', 'src/ports.py', "for k, r in enumerate(REG))", "for k, r in enumerate(REG[::-1]))"),
     # 30.11: README и install.inf (tests/test_docs.py); пятое поле - закон, который должен упасть
-    ('RU README без площадки', 'README.ru.md', "| [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS для сайтов |", "", 'test_readme_same_sites_in_both'),
+    ('RU README без площадки', 'README.ru.md', "| [npm](https://www.npmjs.com/package/mechtafork-cursors) | скоро: PNG + CSS для сайтов, пакет переезжает на новое имя |", "", 'test_readme_same_sites_in_both'),
     ('ссылка itch.io по http', 'README.md', "[itch.io](https://mechtafork", "[itch.io](http://mechtafork", 'test_readme_same_sites_in_both'),
     ('битая разметка ссылки', 'README.md', "[set](https://www.rw-designer.com/cursor-set/mechtafork-brand-acid)", "[set]((https://www.rw-designer.com/cursor-set/mechtafork-brand-acid)", 'test_readme_'),
     ('в README ссылка на Steam', 'README.md', "![All schemes](preview/compare-all-mousex.png)", "![All schemes](preview/compare-all-mousex.png) Mouse X: https://steam" + "community.com/sharedfiles/filedetails/?id=3847655207", 'test_no_steam_links'),
     ('список Мастерской уходит на GitHub', 'tools/publish.conf', "DROP_PATHS=(docs/mousex-workshop-ids.md)", "DROP_PATHS=()", 'test_no_steam_links'),
-    ('версия README отстала', 'README.md', "badge/status-1.3.0-", "badge/status-1.2.0-", 'test_readme_version_matches_code'),
+    ('версия README отстала', 'README.md', "badge/status-2.0.0-", "badge/status-1.3.0-", 'test_readme_version_matches_code'),
     ('значки в две строки', 'README.ru.md', " [![Built with Claude Code]", chr(10) + "[![Built with Claude Code]", 'test_readme_header_rules'),
     ('INF: папка не Cursors', 'src/build.py', 'CUR_DIR     = "Cursors' + chr(92) + '{name}"', 'CUR_DIR     = "Cursor' + chr(92) + '{name}"', 'test_inf_'),
     ('INF: не в папку Windows', 'src/build.py', 'Scheme.Cur = 10,"%CUR_DIR%"', 'Scheme.Cur = 11,"%CUR_DIR%"', 'test_inf_'),
@@ -39,8 +40,8 @@ MUTANTS = [
     # 06.12 Mode 2.0: шестое поле - файл законов; гоняется только закон из пятого поля (-k), он и должен упасть
     ('Mode2: роль потеряна', 'src/mode2.py', "for title, key, _, hs in S.ROLES]", "for title, key, _, hs in S.ROLES[:-1]]",
      'test_mode2_all_roles_inf_and_version', M2),
-    ('Mode2: в README.txt версия выпуска', 'src/build.py', "                                 ver=NEXT_VERSION))",
-     "                                 ver=VERSION))", 'test_mode2_all_roles_inf_and_version', M2),
+    ('Mode2: в README.txt старая версия', 'src/build.py', "HOWTO.format(name=name, ver=VERSION)",
+     "HOWTO.format(name=name, ver='1.3.0' if look else VERSION)", 'test_mode2_all_roles_inf_and_version', M2),
     ('Mode2: битый заголовок BMP', 'src/build.py', "hdr = struct.pack('<IiiHHIIiiII', 40,", "hdr = struct.pack('<IiiHHIIiiII', 41,",
      'test_mode2_windows_loads_every_file', M2),
     # у Mode 2.0 кадры с PNG и так влезают в предел - ломаем оба места: без PNG внутри и без обрезки размеров
@@ -70,12 +71,35 @@ MUTANTS = [
      'test_web_id_and_ports', M2),
     ('Mode2: прозрачность забыта', 'src/mode2.py', "        if alpha < 1.0:   # прозрачное тело", "        if False:   # прозрачное тело",
      'test_style2_variant_branches', M2),
+    # 06.12 выпуск 2.0.0: законы tests/test_release.py (out/ - полная сборка) и сборка установщика с Mode 2.0
+    ('перенос отстал от сборки', 'src/ports.py', "VERSION = '2.0.0'", "VERSION = '1.9.0'", 'test_versions_agree', REL),
+    ('CHANGELOG без даты выпуска', 'CHANGELOG.md', "## 2.0.0 - 2026-12-06", "## 2.0.0 - unreleased", 'test_versions_agree', REL),
+    ('README без новой версии в ссылке', 'README.ru.md', "releases/tag/v2.0.0)", "releases/tag/v1.3.0)", 'test_versions_agree', REL),
+    ('отпечаток 1.3.0 не прощает версию', 'tools/golden_v130.py', "    if path.endswith('README.txt'): data = as_v130(data)" + chr(10), "",
+     'test_old_schemes_unchanged_fixture_build', M2),
+    ('отпечаток прощает весь README', 'tools/golden_v130.py', "VER_LINE.sub(b' 1.3.0 - MechtaFork Cursors (', data, count=1)",
+     "VER_LINE.sub(b' 1.3.0 - MechtaFork Cursors (', data, count=1).replace(b'Instal', b'Install').replace(b'Installl', b'Install')",
+     'test_golden_readme_only_version', REL),
+    ('установщик без Mode 2.0', 'src/ports.py', "if os.path.exists(os.path.join(out, n, 'install.inf')))",
+     "if os.path.exists(os.path.join(out, n, 'install.inf')) and ' 2.0 ' not in n)", 'test_release_installer_all_schemes', REL),
+    ('установщик: журнал ISCC тихий', 'src/ports.py', "subprocess.run([ISCC, iss],", "subprocess.run([ISCC, '/Q', iss],",
+     'test_installer_compiles_with_mode2', M2),
+    ('установщик: превью не у всех', 'src/ports.py', "        files.append(f'Source: \"preview{i}.bmp\"; Flags: dontcopy')",
+     "        if i < 4: files.append(f'Source: \"preview{i}.bmp\"; Flags: dontcopy')", 'test_installer_compiles_with_mode2', M2),
+    ('в коде схема, которой нет в zip', 'src/build.py', "('Rose', 1.0, 'MechtaFork Mode 2.0 Rose')",
+     "('Rose', 1.0, 'MechtaFork Mode 2.0 Pink')", 'test_release_zips_exact', REL),
+    ('RU README: Mode 2.0 без строки', 'README.ru.md', "| Mode 2.0 Rose | скоро |" + chr(10), "", 'test_readme_same_sites_in_both'),
+    ('npm без пометки «скоро»', 'README.md', "| soon: PNG + CSS for websites,", "| PNG + CSS for websites,", 'test_readme_same_sites_in_both'),
+    ('набор RW выложен, а в README «скоро»', 'docs/rw-designer-sets.md', "- https://www.rw-designer.com/cursor-set/mechtafork-brand-acid",
+     "- https://www.rw-designer.com/cursor-set/mechtafork-brand-acid" + chr(10) + "- https://www.rw-designer.com/cursor-set/mechtafork-mode-2-0-rose",
+     'test_readme_scheme_links_match_code_and_docs'),
 ]
-only = sys.argv[1] if len(sys.argv) > 1 else ''   # mode2 - только мутанты законов test_mode2.py, иначе часть названия
+NOPYC = os.path.join(os.environ.get('TEMP', ROOT), 'cursors-mutants-nopyc')   # пустая: с -B туда ничего не пишется
+only = sys.argv[1] if len(sys.argv) > 1 else ''   # mode2 / release - только мутанты test_mode2.py / test_release.py, иначе часть названия
 killed = total = 0
 for title, rel, old, new, *rest in MUTANTS:
     expect, target = rest[:1], (rest[1] if len(rest) > 1 else None)
-    if only and not (only == 'mode2' and target == M2) and only not in title: continue
+    if only and not (only == 'mode2' and target == M2) and not (only == 'release' and target == REL) and only not in title: continue
     total += 1
     p = os.path.join(ROOT, rel)
     src = open(p, encoding='utf-8', newline='').read()
@@ -87,7 +111,8 @@ for title, rel, old, new, *rest in MUTANTS:
     try:
         open(p, 'w', encoding='utf-8', newline='').write(mut)
         args = [target, '-k', expect[0]] if target else ['-x', 'tests']
-        r = subprocess.run([sys.executable, '-I', '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rf'] + args,
+        # -B и пустой pycache_prefix: старый .pyc не подменяет мутанта (06.12: '2.0.0' -> '1.9.0' той же длины выжил)
+        r = subprocess.run([sys.executable, '-I', '-B', '-X', 'pycache_prefix=' + NOPYC, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-rf'] + args,
                            cwd=ROOT, capture_output=True, text=True)
     finally:
         open(p, 'w', encoding='utf-8', newline='').write(src)

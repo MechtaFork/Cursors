@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased - 1.4.0 (not released yet)
+## 2.0.0 - 2026-12-06
 
-- 5 new schemes in the MechtaFork 2.0 style (separate zip `MechtaFork-Cursors-Mode2-1.4.0.zip`): Mode 2.0 Dark, Light,
+Cursors 2.0: the MechtaFork 2.0 look comes to the cursors, so this is a new main version.
+
+- 5 new schemes in the MechtaFork 2.0 style (separate zip `MechtaFork-Cursors-Mode2-2.0.0.zip`): Mode 2.0 Dark, Light,
   Amber, Ember and Rose. Deep dark teal, amber, cream and pink from the MechtaFork 2.0 brand, the same shapes and
   sizes as the base schemes, a thin amber line along the arrow and the MechtaFork fork sign in the busy ring. All 17
   roles, `install.inf`, Mouse X skins, Linux, macOS and web files.
-- The 24 older schemes did not change (same bytes as 1.3.0, checked by a test).
+- The installer `MechtaFork-Cursors-Setup-2.0.0.exe` has all 29 schemes (24 + 5 Mode 2.0) on the page with the
+  preview; the Linux and macOS zips have all 29 too.
+- The 24 older schemes did not change (same cursor files as 1.3.0, checked by a test; only the version line in
+  `README.txt` is new).
 - Installer, npm, winget and Scoop texts count the schemes instead of saying 24. Web class names drop the dot:
   `.mf-mode2-dark`.
 

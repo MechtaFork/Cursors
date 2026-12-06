@@ -19,7 +19,12 @@ def read(rel):
 
 EN, RU = read('README.md'), read('README.ru.md')
 SECTION = {'en': '## Where to get it', 'ru': '## Где скачать'}
-ALL_NAMES = [n for *_, n in Bd.SCHEMES] + [n for *_, n in Bd.PLAIN] + [n for n, _, _ in BR.SCHEMES]
+OLD_NAMES = [n for *_, n in Bd.SCHEMES] + [n for *_, n in Bd.PLAIN] + [n for n, _, _ in BR.SCHEMES]
+MODE2_NAMES = [n for *_, n in Bd.MODE2]
+ALL_NAMES = OLD_NAMES + MODE2_NAMES   # 2.0.0: 24 + 5
+# площадки, где выпуск ещё не лежит (ячейка начинается с «скоро» / soon): winget ждёт модератора, npm - новый аккаунт
+PENDING = {'winget', 'npm'}
+SOON = {'en': 'soon', 'ru': 'скоро'}
 
 # площадка -> вид ссылки (целиком); обязательные - из задания Алексея
 SITES = {
@@ -74,10 +79,12 @@ def site_rows(text, lang):
 
 
 def scheme_rows(text, lang):
+    """{схема: ссылка на набор RW-Designer или None - ячейка «скоро» (набор ещё не выложен)}."""
     res = {}
     for cells in tables(text, lang)[1]:
         assert len(cells) == 2, cells
-        (_, rw), = LINK.findall(cells[1])
+        if cells[1] == SOON[lang]: rw = None
+        else: (_, rw), = LINK.findall(cells[1])
         assert cells[0] not in res, f'{lang}: схема дважды: {cells[0]}'
         res[cells[0]] = rw
     return res
@@ -97,7 +104,7 @@ def test_readme_same_sites_in_both():
     assert scheme_rows(EN, 'en') == scheme_rows(RU, 'ru')
     # отложенная площадка помечена в обоих («скоро» / soon), выложенные - без пометки
     for (s, _, en_txt), (_, _, ru_txt) in zip(en, ru):
-        assert en_txt.startswith('soon') == ru_txt.startswith('скоро') == (s == 'winget'), s
+        assert en_txt.startswith('soon') == ru_txt.startswith('скоро') == (s in PENDING), s
 
 
 # ---- закон: ссылки по формату правильные - и в разделе, и во всём README ----
@@ -120,13 +127,17 @@ def test_readme_links_well_formed():
     assert n > 2 * (11 + 24)
 
 
-# ---- закон: таблица схем - все 24 схемы из кода, ссылки совпадают с docs/ ----
+# ---- закон: таблица схем - все 29 схем из кода, ссылки совпадают с docs/; где набора ещё нет - «скоро» ----
 def test_readme_scheme_links_match_code_and_docs():
     rows = scheme_rows(EN, 'en')
     assert set(rows) == {n.removeprefix('MechtaFork ') for n in ALL_NAMES}
     rw = docs_rw()
-    assert len(rw) == len(ALL_NAMES)
-    for short, rw_url in rows.items():
+    linked = {s: u for s, u in rows.items() if u}
+    assert len(rw) == len(linked)   # ссылка в README есть ровно у выложенных наборов (они в docs/)
+    for short in set(rows) - set(linked):   # «скоро» - только у схем, которых в docs/ ещё нет
+        assert not any(u.endswith('/mechtafork-' + short.lower().replace(' ', '-').replace('.', '-')) for u in rw), short
+    assert set(rows) - set(linked) <= {n.removeprefix('MechtaFork ') for n in MODE2_NAMES}
+    for short, rw_url in linked.items():
         name = 'MechtaFork ' + short
         slug = 'mechtafork-' + short   # 05.12 наборы RW-Designer пересозданы с адресами mechtafork-*
         slug = slug.lower().replace(' ', '-')
@@ -360,7 +371,7 @@ def test_inf_built_folders(built):
 
 
 # ---- то, что ушло в выпуск: zip текущей версии в out/, если он собран (out/ не в git) ----
-RELEASED = [os.path.join(ROOT, 'out', f'MechtaFork-Cursors{t}-{Bd.VERSION}.zip') for t in ('', '-Brand')]
+RELEASED = [os.path.join(ROOT, 'out', f'MechtaFork-Cursors{t}-{Bd.VERSION}.zip') for t in ('', '-Brand', '-Mode2')]
 
 
 @pytest.mark.skipif(not all(map(os.path.exists, RELEASED)), reason='zip выпуска не собран в out/')

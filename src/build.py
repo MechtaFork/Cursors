@@ -7,8 +7,7 @@ from scheme import ROLES, Style
 import mousex
 import mode2
 
-VERSION = '1.3.0'   # и в README (значок и раздел «Версия»)
-NEXT_VERSION = '1.4.0'   # Mode 2.0 (06.12) - не выпущено; при выпуске VERSION = NEXT_VERSION
+VERSION = '2.0.0'   # одна на всё: README.txt схем, zip, ports.VERSION, CHANGELOG, README (06.12: Mode 2.0 = «курсоры 2.0»)
 
 BRAND, STEAM_NICK = 'MechtaFork', 'MechtaFork'   # 05.12: дев-имя и игровой ник (Мастерская Steam)
 
@@ -233,9 +232,9 @@ Uninstall: pick another scheme and press Delete; the folder C:/Windows/Cursors/{
 """
 
 def build_scheme(out, brand, dark, alpha, name, sizes=None, roles=None, pixel=False, brand_family=False, ink_ref=None,
-                 kmap=None, ring_a=True, look=None, ver=None):
+                 kmap=None, ring_a=True, look=None):
     """kmap - готовые {роль: (масштаб, площадь)}: брендовые стили берут масштаб «Сплошного» (см. main).
-    look - палитра Mode 2.0 (mode2.LOOKS): стиль mode2.Style2 и роли mode2.ROLES; ver - версия в README.txt."""
+    look - палитра Mode 2.0 (mode2.LOOKS): стиль mode2.Style2 и роли mode2.ROLES."""
     sizes = sizes or SIZES
     make = (lambda a: mode2.Style2(look, a)) if look else (lambda a: Style(dark, brand, a))
     roles = roles or (mode2.ROLES if look else ROLES)
@@ -279,7 +278,7 @@ def build_scheme(out, brand, dark, alpha, name, sizes=None, roles=None, pixel=Fa
     with open(os.path.join(d, 'install.inf'), 'w', encoding='utf-16', newline='') as f:
         f.write(inf_text(name, order))
     with open(os.path.join(d, 'README.txt'), 'w', encoding='utf-8-sig', newline='') as f:
-        f.write(HOWTO.format(name=name, ver=ver or VERSION).replace(NL, CRLF))
+        f.write(HOWTO.format(name=name, ver=VERSION).replace(NL, CRLF))
     mxd = os.path.join(out, 'MouseX', name); os.makedirs(mxd, exist_ok=True)
     with open(os.path.join(mxd, 'skin.curskin'), 'wb') as f: f.write(mousex.curskin(name, mx))
     # Мастерская Steam - под игровым ником (Алексей 04.12: «в стиме мой игровой ник, в других местах Мечта»); в zip не входит
@@ -289,8 +288,8 @@ def build_scheme(out, brand, dark, alpha, name, sizes=None, roles=None, pixel=Fa
     if shrunk: print('  уменьшено из-за края:', {k: (round(a, 3), round(b, 3)) for k, (a, b) in shrunk.items()})
     return d
 
-def pack(out, names, tag='', ver=None):
-    z = os.path.join(out, f'MechtaFork-Cursors{tag}-{ver or VERSION}.zip')
+def pack(out, names, tag=''):
+    z = os.path.join(out, f'MechtaFork-Cursors{tag}-{VERSION}.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for name in names:
             for fn in sorted(os.listdir(os.path.join(out, name))):
@@ -315,12 +314,11 @@ def ink_reference(ks):
     return {k: statistics.median(i[k][1] for i in ks if k in i) for k in TARGET}
 
 def build_mode2(out, ink_ref, looks=None):
-    """Схемы Mode 2.0 (MODE2, или только палитры looks): размеры - по той же медиане краски 1.x, версия NEXT_VERSION."""
+    """Схемы Mode 2.0 (MODE2, или только палитры looks): размеры - по той же медиане краски 1.x."""
     dirs = []
     for look, alpha, name in MODE2:
         if looks and look not in looks: continue
-        dirs.append(build_scheme(out, False, mode2.LOOKS[look]['dark'], alpha, name, ink_ref=ink_ref, look=look,
-                                 ver=NEXT_VERSION))
+        dirs.append(build_scheme(out, False, mode2.LOOKS[look]['dark'], alpha, name, ink_ref=ink_ref, look=look))
     return dirs
 
 def main(out, only=None):
@@ -341,7 +339,7 @@ def main(out, only=None):
     if only in (None, 'mode2'):
         for d in build_mode2(out, ink_ref):
             print(os.path.basename(d), len(os.listdir(d)), 'files')
-        print(pack(out, [n for *_, n in MODE2], '-Mode2', NEXT_VERSION))
+        print(pack(out, [n for *_, n in MODE2], '-Mode2'))
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)

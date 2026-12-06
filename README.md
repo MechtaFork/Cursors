@@ -2,13 +2,13 @@
 
 # MechtaFork Cursors
 
-**Windows 11 cursor schemes drawn in code: 9 base schemes in the style of the Windows 11 concept and 15 brand
-`</>` schemes. Every cursor comes in six sizes up to 256 px, with animated busy cursors, a one-click
-`install.inf` and skins for Mouse X.**
+**Windows 11 cursor schemes drawn in code: 29 schemes - 9 base schemes in the style of the Windows 11 concept,
+15 brand `</>` schemes and 5 Mode 2.0 schemes in the MechtaFork 2.0 colours. Every cursor comes in six sizes up to
+256 px, with animated busy cursors, a one-click `install.inf` and skins for Mouse X.**
 
 [Русский](README.ru.md)
 
-[![Status](https://img.shields.io/badge/status-1.3.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Status](https://img.shields.io/badge/status-2.0.0-brightgreen)](CHANGELOG.md) [![Release](https://img.shields.io/github/v/release/MechtaFork/Cursors)](https://github.com/MechtaFork/Cursors/releases/latest) [![Art: CC BY 4.0](https://img.shields.io/badge/art-CC_BY_4.0-lightgrey)](LICENSE-ART.md) [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE) [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Skia](https://img.shields.io/badge/skia--python-drawing-orange)](https://github.com/kyamagu/skia-python) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 
 </div>
 
@@ -18,7 +18,9 @@ Code, tests and docs were written by Claude (Anthropic) in Claude Code; ideas, r
 
 ## Schemes
 
-**Base (release 1.3.0)** - the shapes follow the Windows 11 cursor concept: a kite arrow with a notch, resize arrows
+29 schemes in three sets (release 2.0.0).
+
+**Base** (unchanged since 1.3.0) - the shapes follow the Windows 11 cursor concept: a kite arrow with a notch, resize arrows
 as triangles on a thin shaft. The crossbar on the arrow turns it into an «A», and the busy ring carries the same «A».
 
 | Scheme | Look |
@@ -34,7 +36,7 @@ as triangles on a thin shaft. The crossbar on the arrow turns it into an «A», 
 **Brand `</>`** - a separate download: 10 styles in the logo palette (Solid, Neon, Glass, Flat, Chevron, Volume,
 Sticker, Thin, Double, Pixel) and 5 palettes in the Solid style (Turquoise, Pink Mint, Sunset, Ice, Acid).
 
-**Mode 2.0** (coming in 1.4.0, not released yet) - 5 schemes in the colours of the MechtaFork 2.0 brand: deep
+**Mode 2.0** (new in 2.0.0, a separate download) - 5 schemes in the colours of the MechtaFork 2.0 brand: deep
 dark teal, amber, cream and pink. The same shapes and sizes as the base schemes, a thin amber line along the arrow, and
 the MechtaFork fork sign in the busy ring instead of the «A».
 
@@ -58,14 +60,14 @@ cursors there.
 
 | Site | What is there |
 | --- | --- |
-| [GitHub Releases](https://github.com/MechtaFork/Cursors/releases/tag/v1.3.0) | 1.3.0: the base and brand zips, the installer, Linux and macOS packages |
-| [itch.io](https://mechtafork.itch.io/mechtafork-cursors) | the same five files, free |
-| [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 24 cursor sets of 17 cursors, links in the table below |
+| [GitHub Releases](https://github.com/MechtaFork/Cursors/releases/tag/v2.0.0) | 2.0.0: the base, brand and Mode 2.0 zips, the installer with all 29 schemes, Linux and macOS packages |
+| [itch.io](https://mechtafork.itch.io/mechtafork-cursors) | the release files, free (still 1.3.0 there; 2.0.0 is on the way) |
+| [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 24 cursor sets of 17 cursors, links in the table below; the Mode 2.0 sets are on the way |
 | [DeviantArt](https://www.deviantart.com/mechtafork/art/1417965733) | the preview sheet and a link to the release |
 | [ArtStation](https://www.artstation.com/artwork/vzEbaa) | the preview sheet |
-| [KDE Store / Pling](https://www.pling.com/p/2383536) | Linux cursor themes; gnome-look shows the same page |
-| [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS for websites |
-| [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | a live demo of the CSS |
+| [KDE Store / Pling](https://www.pling.com/p/2383536) | Linux cursor themes (the 24 schemes of 1.3.0 for now); gnome-look shows the same page |
+| [npm](https://www.npmjs.com/package/mechtafork-cursors) | soon: PNG + CSS for websites, the package moves to the new name |
+| [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | a live demo of the CSS (1.2.0 for now) |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, then `scoop install mechtafork/mechtafork-cursors` |
 | [winget](https://github.com/microsoft/winget-pkgs/pull/497725) | soon: the manifest waits for a moderator |
 | [GitLab](https://gitlab.com/MechtaFork/Cursors) | a mirror of the source |
@@ -96,13 +98,18 @@ cursors there.
 | Brand Sunset | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-sunset) |
 | Brand Ice | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-ice) |
 | Brand Acid | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-acid) |
+| Mode 2.0 Dark | soon |
+| Mode 2.0 Light | soon |
+| Mode 2.0 Amber | soon |
+| Mode 2.0 Ember | soon |
+| Mode 2.0 Rose | soon |
 
 ## Install
 
-**Windows, the easy way** (since 1.2.0): run `MechtaFork-Cursors-Setup-1.3.0.exe` from
-[Releases](https://github.com/MechtaFork/Cursors/releases/latest). It installs all 24 schemes for your user (no admin
+**Windows, the easy way** (since 1.2.0): run `MechtaFork-Cursors-Setup-2.0.0.exe` from
+[Releases](https://github.com/MechtaFork/Cursors/releases/latest). It installs all 29 schemes for your user (no admin
 rights), shows a preview and turns on the scheme you pick. Uninstall from Settings -> Apps; Windows cursors come back.
-Silent: `MechtaFork-Cursors-Setup-1.3.0.exe /VERYSILENT /SCHEME="Classic Dark"`. Scoop works now (see the table above);
+Silent: `MechtaFork-Cursors-Setup-2.0.0.exe /VERYSILENT /SCHEME="Classic Dark"`. Scoop works now (see the table above);
 `winget install MechtaFork.Cursors` will work once the manifest is accepted.
 
 **Windows, by hand:** download a zip from [Releases](https://github.com/MechtaFork/Cursors/releases/latest) and unpack it.
@@ -112,14 +119,14 @@ Silent: `MechtaFork-Cursors-Setup-1.3.0.exe /VERYSILENT /SCHEME="Classic Dark"`.
 
 To remove it, pick another scheme and press **Delete**; the folder `C:\Windows\Cursors\<scheme>` can go too.
 
-**Linux** (X11 and Wayland - GNOME, KDE): unpack a theme from `MechtaFork-Cursors-linux-1.3.0.zip` into
+**Linux** (X11 and Wayland - GNOME, KDE): unpack a theme from `MechtaFork-Cursors-linux-2.0.0.zip` into
 `~/.icons/` (`tar xzf MechtaFork-Classic-Dark.tar.gz -C ~/.icons`) and pick it in the system cursor settings. Every theme
 has sizes 24-128 px, the animated busy cursors and the X11/CSS cursor names.
 
-**macOS**: open a `.cape` from `MechtaFork-Cursors-macos-1.3.0.zip` in [Mousecape](https://github.com/alexzielenski/Mousecape)
+**macOS**: open a `.cape` from `MechtaFork-Cursors-macos-2.0.0.zip` in [Mousecape](https://github.com/alexzielenski/Mousecape)
 and apply it. Not tested on a real Mac.
 
-**Websites**: `npm install mechtafork-cursors`, link `classic-dark.css` and put `class="mf-classic-dark"` on `<body>` -
+**Websites** (once the npm package is out again): `npm install mechtafork-cursors`, link `classic-dark.css` and put `class="mf-classic-dark"` on `<body>` -
 PNG 1x/2x with the right click points; busy cursors are static there (browsers do not animate cursors).
 
 **Mouse X** (Steam): copy `MouseX/<scheme>.curskin` to `Documents\MouseX` and press **Refresh** in the Saved tab.
@@ -130,7 +137,7 @@ PNG 1x/2x with the right click points; busy cursors are static there (browsers d
 uv run --no-project --with skia-python --with numpy --with "pillow>=11.3" python -I src/build.py out
 ```
 
-All 24 schemes and the 5 Mode 2.0 schemes go to `out/` (about 3 minutes), with three zips and the Mouse X skins in
+All 29 schemes (24 + 5 Mode 2.0) go to `out/` (about 3 minutes), with three zips and the Mouse X skins in
 `out/MouseX` (`src/build.py out mode2` builds only Mode 2.0).
 
 - `src/scheme.py` - the base shapes and the 17 roles;
@@ -154,13 +161,15 @@ uv run --no-project --with skia-python --with numpy --with "pillow>=11.3" --with
 Laws: Windows loads every file at 32-256 px; 17 roles in the order of the Windows scheme string; every `.ani` frame
 fits the limit; nothing is cut by the canvas edge and the click point lies on the drawing; the arrow tip is the click
 point; every role hits its target size; see-through schemes really show through; the Mouse X skin reads back with all
-13 roles; the build gives the same bytes twice; every `install.inf` (all 24, and the ones in the release zip) parses
+13 roles; the build gives the same bytes twice; every `install.inf` (all 29, and the ones in the release zips) parses
 right and Windows SetupAPI reads the same sections, folder and scheme name from it (read only, nothing is installed);
 both READMEs list the same sites, every link has the right form and matches `docs/`, the version matches the code.
 Mode 2.0: every colour pair (fill and outline, sign and its outline, arc and track) reaches 3:1 and each shape is seen
 whole on a dark and on a white window; the visible size of each role stays inside the range of the 1.x schemes; the
 fork stays inside the busy ring; and the 24 older schemes build to the same bytes as release 1.3.0
-(`tests/golden-1.3.0.json`).
+(`tests/golden-1.3.0.json`; only the version line of `README.txt` differs). Release: one version in the code, the
+changelog and the READMEs; the installer is compiled with all 29 schemes and 17 files each (checked by the Inno
+Setup log, nothing is installed); every zip holds exactly its schemes, and none holds the Steam skins.
 
 ## License
 
