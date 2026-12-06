@@ -23,7 +23,7 @@ OLD_NAMES = [n for *_, n in Bd.SCHEMES] + [n for *_, n in Bd.PLAIN] + [n for n, 
 MODE2_NAMES = [n for *_, n in Bd.MODE2]
 ALL_NAMES = OLD_NAMES + MODE2_NAMES   # 2.0.0: 24 + 5
 # площадки, где выпуск ещё не лежит (ячейка начинается с «скоро» / soon): winget ждёт модератора, npm - новый аккаунт
-PENDING = {'winget', 'npm'}
+PENDING = {'winget'}   # npm вышел 06.12 (2.0.0, аккаунт mechtafork)
 SOON = {'en': 'soon', 'ru': 'скоро'}
 
 # площадка -> вид ссылки (целиком); обязательные - из задания Алексея

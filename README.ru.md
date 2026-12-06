@@ -60,12 +60,12 @@ Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint
 | Сайт | Что там |
 | --- | --- |
 | [GitHub Releases](https://github.com/MechtaFork/Cursors/releases/tag/v2.0.0) | 2.0.0: архивы базовых, брендовых и Mode 2.0, установщик со всеми 29 схемами, пакеты Linux и macOS |
-| [itch.io](https://mechtafork.itch.io/mechtafork-cursors) | файлы выпуска, бесплатно (там пока 1.3.0, 2.0.0 на подходе) |
+| [itch.io](https://mechtafork.itch.io/mechtafork-cursors) | файлы выпуска 2.0.0, бесплатно |
 | [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 29 наборов по 17 курсоров, ссылки в таблице ниже |
 | [DeviantArt](https://www.deviantart.com/mechtafork/art/1417965733) | листы превью (Mode 2.0 - отдельным постом) и ссылка на выпуск |
 | [ArtStation](https://www.artstation.com/artwork/vzEbaa) | листы превью, Mode 2.0 тоже |
 | [KDE Store / Pling](https://www.pling.com/p/2383536) | темы курсоров для Linux, все 29 схем 2.0.0; gnome-look показывает ту же страницу |
-| [npm](https://www.npmjs.com/package/mechtafork-cursors) | скоро: PNG + CSS для сайтов, пакет переезжает на новое имя |
+| [npm](https://www.npmjs.com/package/mechtafork-cursors) | PNG + CSS для сайтов, все 29 схем |
 | [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | живое демо CSS (пока 1.2.0) |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, потом `scoop install mechtafork/mechtafork-cursors` |
 | [winget](https://github.com/microsoft/winget-pkgs/pull/498626) | скоро: манифест ждёт модератора |
@@ -125,7 +125,7 @@ Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint
 **macOS**: открыть `.cape` из `MechtaFork-Cursors-macos-2.0.0.zip` в [Mousecape](https://github.com/alexzielenski/Mousecape)
 и применить. На настоящем Маке не проверено.
 
-**Сайты** (когда пакет npm снова выйдет): `npm install mechtafork-cursors`, подключить `classic-dark.css` и поставить `class="mf-classic-dark"` на
+**Сайты**: `npm install mechtafork-cursors`, подключить `classic-dark.css` и поставить `class="mf-classic-dark"` на
 `<body>` - PNG 1x/2x с верными точками клика; «Занят» там без анимации (браузеры курсоры не анимируют).
 
 **Mouse X** (Steam): скопировать `MouseX/<схема>.curskin` в `Документы\MouseX` и нажать **Обновить** на вкладке «Сохранённые».

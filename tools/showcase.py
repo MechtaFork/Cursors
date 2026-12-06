@@ -8,6 +8,16 @@ import ports as P
 FONT = 'C:/Windows/Fonts/segoeui.ttf'
 BOLD = 'C:/Windows/Fonts/segoeuib.ttf'
 BG_DARK, BG_LIGHT, INK = (24, 26, 34), (236, 238, 244), (230, 232, 240)
+# обложки 2.0 (06.12): цвета бренда 2.0, как у сайта и Mode 2.0 - глубокий бирюзовый, янтарь, кремовый
+TOP, BOT = (0x0C, 0x15, 0x17), (0x1C, 0x3A, 0x40)
+AMBER, CREAM = (0xF2, 0xA9, 0x3B), (0xF4, 0xEF, 0xE6)
+COVER = 'MechtaFork Mode 2.0 Dark'
+
+
+def shade(d, W, H):
+    for i in range(H):   # мягкий перелив фона сверху вниз
+        t = i / H
+        d.line([(0, i), (W, i)], fill=tuple(int(a + (b - a) * t) for a, b in zip(TOP, BOT)))
 
 
 def font(p, n): return ImageFont.truetype(p, n)
@@ -49,19 +59,20 @@ def hero(out, name, path):
     W, H = 1600, 900
     im = Image.new('RGB', (W, H), BG_DARK)
     d = ImageDraw.Draw(im)
-    for i in range(H):   # мягкий перелив фона
-        t = i / H
-        d.line([(0, i), (W, i)], fill=(int(28 + 30 * t), int(36 + 40 * t), int(74 + 80 * t)))
+    shade(d, W, H)
     keys = ['arrow', 'link', 'busy', 'text', 'help']
     slot = (W - 220) // len(keys)
     for i, key in enumerate(keys):   # по рамке рисунка, по центру своей ячейки
         c = icon(os.path.join(out, name), key, 256)
         c = c.crop(c.getbbox())
         im.paste(c, (110 + i * slot + (slot - c.width) // 2, 400 - c.height // 2), c)
-    d.text((110, 90), 'MechtaFork Cursors', font=font(BOLD, 84), fill=(245, 246, 250))
-    d.text((112, 640), '24 Windows 11 concept style schemes  -  17 roles  -  up to 256 px  -  animated',
-           font=font(FONT, 34), fill=(205, 212, 235))
-    d.text((112, 700), 'Free, CC BY 4.0  -  github.com/MechtaFork/Cursors', font=font(FONT, 30), fill=(160, 170, 205))
+    f = font(BOLD, 84)
+    d.text((110, 90), 'MechtaFork Cursors', font=f, fill=CREAM)
+    d.text((110 + d.textlength('MechtaFork Cursors ', font=f), 90), '2.0', font=f, fill=AMBER)
+    d.text((112, 640), '29 Windows 11 concept style schemes  -  17 roles  -  up to 256 px  -  animated',
+           font=font(FONT, 34), fill=(0xDD, 0xD6, 0xC8))
+    d.text((112, 700), '9 base  -  15 brand  -  5 Mode 2.0  -  free, CC BY 4.0  -  github.com/MechtaFork/Cursors',
+           font=font(FONT, 30), fill=(0x9F, 0xB4, 0xB4))
     im.save(path, optimize=True)
     return path
 
@@ -71,9 +82,7 @@ def thumb(out, name, path):
     W = 600
     im = Image.new('RGB', (W, W), BG_DARK)
     d = ImageDraw.Draw(im)
-    for i in range(W):
-        t = i / W
-        d.line([(0, i), (W, i)], fill=(int(28 + 30 * t), int(36 + 40 * t), int(74 + 80 * t)))
+    shade(d, W, W)
     for i, key in enumerate(['arrow', 'link', 'busy', 'text']):
         c = icon(os.path.join(out, name), key, 256)
         c = c.crop(c.getbbox())
@@ -86,16 +95,42 @@ def thumb(out, name, path):
     return path
 
 
+def itch_cover(out, name, path):
+    """Обложка itch.io 630x500 (рисуется вдвое крупнее - 1260x1000): название, четыре курсора, строка про 29 схем."""
+    W, H = 1260, 1000
+    im = Image.new('RGB', (W, H), TOP)
+    d = ImageDraw.Draw(im)
+    shade(d, W, H)
+    f = font(BOLD, 92)
+    t1, t2 = 'MechtaFork Cursors ', '2.0'
+    x = (W - d.textlength(t1 + t2, font=f)) / 2
+    d.text((x, 90), t1, font=f, fill=CREAM)
+    d.text((x + d.textlength(t1, font=f), 90), t2, font=f, fill=AMBER)
+    keys = ['arrow', 'link', 'busy', 'text']
+    slot = (W - 160) // len(keys)
+    for i, key in enumerate(keys):
+        c = icon(os.path.join(out, name), key, 256)
+        c = c.crop(c.getbbox())
+        im.paste(c, (80 + i * slot + (slot - c.width) // 2, 520 - c.height // 2), c)
+    for y, s, sz, col in ((800, '29 Windows 11 style schemes, 17 roles, animated', 44, (0xDD, 0xD6, 0xC8)),
+                          (870, '9 base  -  15 brand  -  5 Mode 2.0  -  free, CC BY 4.0', 36, (0x9F, 0xB4, 0xB4))):
+        ft = font(FONT, sz)
+        d.text(((W - d.textlength(s, font=ft)) / 2, y), s, font=ft, fill=col)
+    im.resize((630, 500), Image.LANCZOS).save(path, optimize=True)
+    return path
+
+
 def main(out, dst):
     os.makedirs(dst, exist_ok=True)
     names = P.schemes(out)
-    base = [n for n in names if 'Brand' not in n]
+    base = [n for n in names if 'Brand' not in n and 'Mode 2.0' not in n]
     brand = [n for n in names if 'Brand' in n]
     order = ['Classic Dark', 'Classic Light', 'Gradient Dark', 'Gradient Light', 'Clear Light', 'Gradient Clear Dark',
              'Classic Dark Plain', 'Classic Light Plain', 'Clear Light Plain']
     base.sort(key=lambda n: order.index(n.replace('MechtaFork ', '')) if n.replace('MechtaFork ', '') in order else 99)
-    print(hero(out, 'MechtaFork Classic Dark', os.path.join(dst, 'showcase-cover.png')))
-    print(thumb(out, 'MechtaFork Classic Dark', os.path.join(dst, 'showcase-thumb.png')))
+    print(hero(out, COVER, os.path.join(dst, 'showcase-cover.png')))
+    print(thumb(out, COVER, os.path.join(dst, 'showcase-thumb.png')))
+    print(itch_cover(out, COVER, os.path.join(dst, 'showcase-itch.png')))
     print(grid(out, base, 'Base schemes', os.path.join(dst, 'showcase-base.png')))
     print(grid(out, brand, 'Brand schemes', os.path.join(dst, 'showcase-brand.png'), m=56))
 
