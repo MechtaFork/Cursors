@@ -30,7 +30,7 @@ SOON = {'en': 'soon', 'ru': 'скоро'}
 SITES = {
     'github': r'https://github\.com/MechtaFork/Cursors/releases/tag/v(\d+\.\d+\.\d+)',
     'itch': r'https://mechtafork\.itch\.io/mechtafork-cursors',
-    'rw': r'https://www\.rw-designer\.com/cursor-set/mechtafork-[a-z]+(-[a-z]+)*',
+    'rw': r'https://www\.rw-designer\.com/cursor-set/mechtafork-[a-z0-9]+(-[a-z0-9]+)*',
     'deviantart': r'https://www\.deviantart\.com/mechtafork/art/\d+',
     'artstation': r'https://www\.artstation\.com/artwork/[A-Za-z0-9]+',
     'pling': r'https://www\.pling\.com/p/\d+',
@@ -90,6 +90,11 @@ def scheme_rows(text, lang):
     return res
 
 
+def rw_slug(short):
+    """Адрес набора на RW-Designer: mechtafork-classic-dark; Mode 2.0 - mechtafork-mode2-dark (06.12, точку адрес не берёт)."""
+    return 'mechtafork-' + short.lower().replace('mode 2.0', 'mode2').replace(' ', '-')
+
+
 def docs_rw():
     return set(re.findall(r'^- (https://\S+)$', read('docs/rw-designer-sets.md'), re.M))
 
@@ -135,12 +140,11 @@ def test_readme_scheme_links_match_code_and_docs():
     linked = {s: u for s, u in rows.items() if u}
     assert len(rw) == len(linked)   # ссылка в README есть ровно у выложенных наборов (они в docs/)
     for short in set(rows) - set(linked):   # «скоро» - только у схем, которых в docs/ ещё нет
-        assert not any(u.endswith('/mechtafork-' + short.lower().replace(' ', '-').replace('.', '-')) for u in rw), short
+        assert not any(u.endswith('/' + rw_slug(short)) for u in rw), short
     assert set(rows) - set(linked) <= {n.removeprefix('MechtaFork ') for n in MODE2_NAMES}
     for short, rw_url in linked.items():
         name = 'MechtaFork ' + short
-        slug = 'mechtafork-' + short   # 05.12 наборы RW-Designer пересозданы с адресами mechtafork-*
-        slug = slug.lower().replace(' ', '-')
+        slug = rw_slug(short)   # 05.12 наборы RW-Designer пересозданы с адресами mechtafork-*
         assert site_of(rw_url) == 'rw' and rw_url == 'https://www.rw-designer.com/cursor-set/' + slug, name
         assert rw_url in rw, name
     # ссылки площадок в первой таблице ведут на одну из схем

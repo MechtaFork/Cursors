@@ -62,14 +62,14 @@ cursors there.
 | --- | --- |
 | [GitHub Releases](https://github.com/MechtaFork/Cursors/releases/tag/v2.0.0) | 2.0.0: the base, brand and Mode 2.0 zips, the installer with all 29 schemes, Linux and macOS packages |
 | [itch.io](https://mechtafork.itch.io/mechtafork-cursors) | the release files, free (still 1.3.0 there; 2.0.0 is on the way) |
-| [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 24 cursor sets of 17 cursors, links in the table below; the Mode 2.0 sets are on the way |
-| [DeviantArt](https://www.deviantart.com/mechtafork/art/1417965733) | the preview sheet and a link to the release |
-| [ArtStation](https://www.artstation.com/artwork/vzEbaa) | the preview sheet |
-| [KDE Store / Pling](https://www.pling.com/p/2383536) | Linux cursor themes (the 24 schemes of 1.3.0 for now); gnome-look shows the same page |
+| [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 29 cursor sets of 17 cursors, links in the table below |
+| [DeviantArt](https://www.deviantart.com/mechtafork/art/1417965733) | the preview sheets (Mode 2.0 in a separate post) and a link to the release |
+| [ArtStation](https://www.artstation.com/artwork/vzEbaa) | the preview sheets, Mode 2.0 included |
+| [KDE Store / Pling](https://www.pling.com/p/2383536) | Linux cursor themes, all 29 schemes of 2.0.0; gnome-look shows the same page |
 | [npm](https://www.npmjs.com/package/mechtafork-cursors) | soon: PNG + CSS for websites, the package moves to the new name |
 | [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | a live demo of the CSS (1.2.0 for now) |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, then `scoop install mechtafork/mechtafork-cursors` |
-| [winget](https://github.com/microsoft/winget-pkgs/pull/497725) | soon: the manifest waits for a moderator |
+| [winget](https://github.com/microsoft/winget-pkgs/pull/498626) | soon: the manifest waits for a moderator |
 | [GitLab](https://gitlab.com/MechtaFork/Cursors) | a mirror of the source |
 
 | Scheme | RW-Designer |
@@ -98,11 +98,11 @@ cursors there.
 | Brand Sunset | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-sunset) |
 | Brand Ice | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-ice) |
 | Brand Acid | [set](https://www.rw-designer.com/cursor-set/mechtafork-brand-acid) |
-| Mode 2.0 Dark | soon |
-| Mode 2.0 Light | soon |
-| Mode 2.0 Amber | soon |
-| Mode 2.0 Ember | soon |
-| Mode 2.0 Rose | soon |
+| Mode 2.0 Dark | [set](https://www.rw-designer.com/cursor-set/mechtafork-mode2-dark) |
+| Mode 2.0 Light | [set](https://www.rw-designer.com/cursor-set/mechtafork-mode2-light) |
+| Mode 2.0 Amber | [set](https://www.rw-designer.com/cursor-set/mechtafork-mode2-amber) |
+| Mode 2.0 Ember | [set](https://www.rw-designer.com/cursor-set/mechtafork-mode2-ember) |
+| Mode 2.0 Rose | [set](https://www.rw-designer.com/cursor-set/mechtafork-mode2-rose) |
 
 ## Install
 

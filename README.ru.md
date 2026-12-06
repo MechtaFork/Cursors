@@ -61,14 +61,14 @@ Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint
 | --- | --- |
 | [GitHub Releases](https://github.com/MechtaFork/Cursors/releases/tag/v2.0.0) | 2.0.0: архивы базовых, брендовых и Mode 2.0, установщик со всеми 29 схемами, пакеты Linux и macOS |
 | [itch.io](https://mechtafork.itch.io/mechtafork-cursors) | файлы выпуска, бесплатно (там пока 1.3.0, 2.0.0 на подходе) |
-| [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 24 набора по 17 курсоров, ссылки в таблице ниже; наборы Mode 2.0 на подходе |
-| [DeviantArt](https://www.deviantart.com/mechtafork/art/1417965733) | лист превью и ссылка на выпуск |
-| [ArtStation](https://www.artstation.com/artwork/vzEbaa) | лист превью |
-| [KDE Store / Pling](https://www.pling.com/p/2383536) | темы курсоров для Linux (пока 24 схемы 1.3.0); gnome-look показывает ту же страницу |
+| [RW-Designer](https://www.rw-designer.com/cursor-set/mechtafork-classic-dark) | 29 наборов по 17 курсоров, ссылки в таблице ниже |
+| [DeviantArt](https://www.deviantart.com/mechtafork/art/1417965733) | листы превью (Mode 2.0 - отдельным постом) и ссылка на выпуск |
+| [ArtStation](https://www.artstation.com/artwork/vzEbaa) | листы превью, Mode 2.0 тоже |
+| [KDE Store / Pling](https://www.pling.com/p/2383536) | темы курсоров для Linux, все 29 схем 2.0.0; gnome-look показывает ту же страницу |
 | [npm](https://www.npmjs.com/package/mechtafork-cursors) | скоро: PNG + CSS для сайтов, пакет переезжает на новое имя |
 | [CodePen](https://codepen.io/uuctszth-the-vuer/pen/yybGVYm) | живое демо CSS (пока 1.2.0) |
 | [Scoop](https://github.com/MechtaFork/scoop-bucket) | `scoop bucket add mechtafork https://github.com/MechtaFork/scoop-bucket`, потом `scoop install mechtafork/mechtafork-cursors` |
-| [winget](https://github.com/microsoft/winget-pkgs/pull/497725) | скоро: манифест ждёт модератора |
+| [winget](https://github.com/microsoft/winget-pkgs/pull/498626) | скоро: манифест ждёт модератора |
 | [GitLab](https://gitlab.com/MechtaFork/Cursors) | зеркало исходников |
 
 | Схема | RW-Designer |
@@ -97,11 +97,11 @@ Thin, Double, Pixel) и 5 палитр в стиле Solid (Turquoise, Pink Mint
 | Brand Sunset | [набор](https://www.rw-designer.com/cursor-set/mechtafork-brand-sunset) |
 | Brand Ice | [набор](https://www.rw-designer.com/cursor-set/mechtafork-brand-ice) |
 | Brand Acid | [набор](https://www.rw-designer.com/cursor-set/mechtafork-brand-acid) |
-| Mode 2.0 Dark | скоро |
-| Mode 2.0 Light | скоро |
-| Mode 2.0 Amber | скоро |
-| Mode 2.0 Ember | скоро |
-| Mode 2.0 Rose | скоро |
+| Mode 2.0 Dark | [набор](https://www.rw-designer.com/cursor-set/mechtafork-mode2-dark) |
+| Mode 2.0 Light | [набор](https://www.rw-designer.com/cursor-set/mechtafork-mode2-light) |
+| Mode 2.0 Amber | [набор](https://www.rw-designer.com/cursor-set/mechtafork-mode2-amber) |
+| Mode 2.0 Ember | [набор](https://www.rw-designer.com/cursor-set/mechtafork-mode2-ember) |
+| Mode 2.0 Rose | [набор](https://www.rw-designer.com/cursor-set/mechtafork-mode2-rose) |
 
 ## Установка
 
